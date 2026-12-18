@@ -9,7 +9,7 @@ const VISTAS = [["3d", "3D"], ["fr", "Frente"], ["la", "Lateral"], ["to", "Topo"
 /** Só o que muda o desenho (fechamentos e amarrações não mudam). */
 const chaveDesenho = (S: Galpao) => JSON.stringify([S.larg, S.nG, S.nP, S.meia, S.ligG, S.ligP, S.colComp]);
 
-export default function Galpao3D({ S, pronto }: { S: Galpao; pronto: boolean }) {
+export default function Galpao3D({ S, pronto, cenaRef }: { S: Galpao; pronto: boolean; cenaRef?: React.MutableRefObject<Cena3D | null> }) {
   const caixa = useRef<HTMLDivElement>(null);
   const cena = useRef<Cena3D | null>(null);
   const [falhou, setFalhou] = useState(false);
@@ -23,10 +23,10 @@ export default function Galpao3D({ S, pronto }: { S: Galpao; pronto: boolean }) 
   useEffect(() => {
     let vivo = true;
     import("./motor3d")
-      .then((m) => { if (vivo && caixa.current) { cena.current = m.criarCena(caixa.current); setCarregado(true); } })
+      .then((m) => { if (vivo && caixa.current) { cena.current = m.criarCena(caixa.current); if (cenaRef) cenaRef.current = cena.current; setCarregado(true); } })
       .catch((e) => { console.error(e); if (vivo) setFalhou(true); });
-    return () => { vivo = false; cena.current?.destruir(); cena.current = null; };
-  }, []);
+    return () => { vivo = false; cena.current?.destruir(); cena.current = null; if (cenaRef) cenaRef.current = null; };
+  }, [cenaRef]);
 
   useEffect(() => {
     if (!carregado || !cena.current) return;

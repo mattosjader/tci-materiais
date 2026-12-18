@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import ref from "./galpao.referencia.json";
 import {
   CAMINHOES, amarracoes, avaliar, calcular, colPadrao, combos, conferir, finalLen, lerDados, linhas, opcoesComp,
-  projetoNovo, textoRelacao, trocarLargura, tuboComp, type Galpao,
+  posicoesTorres, projetoNovo, textoRelacao, trocarLargura, tuboComp, type Galpao,
 } from "@/domain/galpao";
 
 describe("igual ao arquivo original", () => {
@@ -52,5 +52,18 @@ describe("regras", () => {
   it("lê projeto salvo mesmo com campo faltando ou estragado", () => {
     expect(lerDados("{quebrado").S.larg).toBe(15);
     expect(lerDados(JSON.stringify({ S: { larg: 10, am: { tP: 5 } }, passo: 3 })).S.am).toEqual({ tP: 5, tM: 2, c5: true, calha: true, aterr: 1 });
+  });
+  it("desenho da carga bate com a estimativa dos caminhões", () => {
+    ref.forEach((r) => {
+      const S = r.S as unknown as Galpao, c = calcular(S);
+      CAMINHOES.forEach((k) => {
+        const a = avaliar(S, c, k);
+        if (a.bloco == null) return;
+        const p = posicoesTorres(c, k);
+        expect(p.posicoes.length).toBe(a.ns);
+        expect(Math.max(...p.posicoes.map((x) => x.total))).toBeCloseTo(a.bloco, 6);
+        expect(p.posicoes.reduce((s, x) => s + x.pecas.length, 0)).toBe(a.pcs);
+      });
+    });
   });
 });

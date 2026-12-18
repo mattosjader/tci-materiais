@@ -9,6 +9,17 @@ export interface Versao {
 
 export const NOVIDADES: Versao[] = [
   {
+    versao: "1.1.0",
+    data: "2026-12-18",
+    titulo: "Impressão para os montadores e carga no caminhão",
+    itens: [
+      "Botão “Imprimir / PDF” na relação: sai uma folha com o logo da TCI, pronta para imprimir ou salvar em PDF.",
+      "Página 1: relação de materiais (com quadrinho de OK para conferir), amarrações e observações gerais.",
+      "Página 2: desenho de montagem sem lona, com vista de cima, frente, lateral e 3D, e as medidas principais.",
+      "Página 3 (quando um caminhão é escolhido): desenho de como a carga fica dentro do caminhão. O mesmo desenho aparece na tela dos caminhões.",
+    ],
+  },
+  {
     versao: "1.0.0",
     data: "2026-12-18",
     titulo: "Primeira versão do TCI Materiais",

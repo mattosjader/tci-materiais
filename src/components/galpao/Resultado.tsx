@@ -1,6 +1,8 @@
 "use client";
 // Relação de materiais, amarrações, observações e "Caminhões: cabe ou não cabe?".
 import { useState } from "react";
+import { Icone } from "@/components/icones";
+import DesenhoCarga from "./DesenhoCarga";
 import {
   CAMINHOES, amarracoes, avaliar, fmt, linhaVazia, linhas, observacoes, qtdTexto, textoPedidoChat, textoRelacao, tituloGalpao,
   type Calculo, type Galpao,
@@ -10,13 +12,16 @@ async function copiar(texto: string, avisar: (m: string) => void, msg: string) {
   try { await navigator.clipboard.writeText(texto); avisar(msg); } catch { avisar("Não deu para copiar aqui"); }
 }
 
-export function Relacao({ S, c, avisar }: { S: Galpao; c: Calculo; avisar: (m: string) => void }) {
+export function Relacao({ S, c, avisar, imprimir }: { S: Galpao; c: Calculo; avisar: (m: string) => void; imprimir: () => void }) {
   const [conferidos, setConferidos] = useState<Record<string, boolean>>({});
   return (
     <section className="cartao">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
         <div>
-          <h2 className="mb-2 text-base font-bold text-tci-azul">Relação - {tituloGalpao(S).replace(/^Galpão/, "galpão")}</h2>
+          <div className="mb-2 flex items-start justify-between gap-2">
+            <h2 className="text-base font-bold text-tci-azul">Relação - {tituloGalpao(S).replace(/^Galpão/, "galpão")}</h2>
+            <button type="button" className="btn btn-primario nao-imprimir shrink-0" onClick={imprimir} title="Imprime ou salva em PDF: relação, desenho de montagem e carga no caminhão"><Icone nome="imprimir" className="h-4 w-4" />Imprimir / PDF</button>
+          </div>
           <table className="tabela">
             <thead><tr><th>Q30</th><th className="w-20 text-center">Total</th><th className="nao-imprimir w-14 text-center">OK</th></tr></thead>
             <tbody>
@@ -43,7 +48,6 @@ export function Relacao({ S, c, avisar }: { S: Galpao; c: Calculo; avisar: (m: s
           <div className="nao-imprimir mt-4 flex flex-wrap gap-2">
             <button type="button" className="btn btn-borda" onClick={() => copiar(textoRelacao(S, c), avisar, "Relação copiada")}>Copiar relação</button>
             <button type="button" className="btn btn-borda" onClick={() => copiar(textoPedidoChat(S, c), avisar, "Pedido copiado: cole no chat")}>Copiar pedido para o chat</button>
-            <button type="button" className="btn btn-borda" onClick={() => window.print()}>Imprimir</button>
           </div>
         </div>
       </div>
@@ -95,6 +99,7 @@ export function Caminhoes({ S, c, escolher }: { S: Galpao; c: Calculo; escolher?
               <li>{k.t === "carroceria" ? "Carroceria: altura de carga até 3 m (máximo 4,5 m do chão)" : "Baú: nada em cima do baú" + (k.id === "b17" ? " (exceto as 8 peças de 9 m)" : "")}</li>
             </ul>
           </>)}
+          <div className="mt-4 border-t border-[#e4e9f2] pt-3"><DesenhoCarga S={S} c={c} k={k} /></div>
           <p className="mt-2 text-[13px] text-gray-600">É uma estimativa. Para a carga montada em 3D, use &quot;Copiar pedido para o chat&quot; e cole lá.</p>
         </div>
       )}

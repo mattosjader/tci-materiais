@@ -8,6 +8,8 @@ import { salvarProjeto } from "@/app/(app)/projetos/acoes";
 import Passos from "./Passos";
 import Galpao3D from "./Galpao3D";
 import { Caminhoes, Relacao } from "./Resultado";
+import FolhaImpressao, { TAMANHO_FOTOS } from "./FolhaImpressao";
+import type { Cena3D, Fotos } from "./motor3d";
 
 export interface ProjetoTela {
   id?: number; versao?: number; nome: string; local: string; dataEvento: string; observacao: string; dados: string;
@@ -27,6 +29,8 @@ export default function EditorProjeto({ projeto, podeEditar }: { projeto: Projet
   const [aviso, setAviso] = useState("");
   const tempo = useRef(0);
   const chaveSujo = useRef(Symbol("projeto"));
+  const cena = useRef<Cena3D | null>(null);
+  const [folha, setFolha] = useState<{ fotos: Fotos | null } | null>(null);
 
   const avisar = useCallback((m: string) => { setAviso(m); window.clearTimeout(tempo.current); tempo.current = window.setTimeout(() => setAviso(""), 2200); }, []);
   const sujo = podeEditar && JSON.stringify([info, d]) !== salvoComo;
@@ -42,6 +46,21 @@ export default function EditorProjeto({ projeto, podeEditar }: { projeto: Projet
   const pronto = d.gerado && conferir(S).tudo;
   const c = useMemo(() => (pronto ? calcular(S) : null), [pronto, S]);
   const mudar = (f: (d: DadosProjeto) => DadosProjeto) => setD(f);
+
+  /** Monta a folha (relação + desenho + caminhão), espera as imagens e abre a impressão (dá para "Salvar como PDF"). */
+  async function imprimir() {
+    let fotos: Fotos | null = null;
+    try { fotos = cena.current?.fotos(TAMANHO_FOTOS as unknown as Record<string, [number, number]>) ?? null; } catch (e) { console.error(e); }
+    setFolha({ fotos });
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await Promise.all([...document.querySelectorAll<HTMLImageElement>(".folha-impressao img")].map((i) => i.decode().catch(() => undefined)));
+    const titulo = document.title;
+    document.title = `Relação - ${info.nome.trim() || "galpão"}`;
+    document.body.classList.add("imprimindo");
+    const fim = () => { document.body.classList.remove("imprimindo"); document.title = titulo; window.removeEventListener("afterprint", fim); };
+    window.addEventListener("afterprint", fim);
+    window.print();
+  }
 
   async function salvar() {
     setErro("");
@@ -88,14 +107,15 @@ export default function EditorProjeto({ projeto, podeEditar }: { projeto: Projet
           </aside>
         )}
         <div className={`grid min-w-0 gap-4 ${podeEditar ? "" : "xl:col-span-2"}`}>
-          <div className="nao-imprimir"><Galpao3D S={S} pronto={pronto} /></div>
+          <div className="nao-imprimir"><Galpao3D S={S} pronto={pronto} cenaRef={cena} /></div>
           {c ? (<>
-            <Relacao S={S} c={c} avisar={avisar} />
+            <Relacao S={S} c={c} avisar={avisar} imprimir={imprimir} />
             <div className="nao-imprimir"><Caminhoes S={S} c={c} escolher={podeEditar ? (k) => setD((x) => ({ ...x, S: { ...x.S, cam: k } })) : undefined} /></div>
           </>) : !podeEditar && <p className="cartao text-sm text-gray-600">Este projeto ainda está em montagem: a relação aparece quando quem monta der o OK nas amarrações.</p>}
         </div>
       </div>
 
+      {folha && c && <FolhaImpressao info={info} S={S} c={c} fotos={folha.fotos} />}
       <div role="status" aria-live="polite" className={`pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-tci-azul px-4 py-2.5 text-sm text-white shadow-lg transition-opacity motion-reduce:transition-none ${aviso ? "opacity-100" : "opacity-0"}`}>{aviso}</div>
     </div>
   );

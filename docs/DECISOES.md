@@ -21,3 +21,9 @@
    copia e imprime). Projeto arquivado fica só para consulta até ser desarquivado.
 9. **Coluna "OK" da relação.** Continua como no original: serve para conferir na hora e não é salva.
 10. **Fonte.** O arquivo original usava a fonte Archivo do Google; o sistema usa a mesma fonte dos outros sistemas TCI.
+11. **Folha impressa (1.1.0).** Pedido do gestor: imprimir pela própria relação, com o logo da TCI, em páginas separadas.
+    Página 1 (em pé): relação, amarrações e observações; só entram as linhas com quantidade (igual ao "Copiar relação").
+    Página 2 (deitada): topo, frente e lateral em projeção ortogonal (sem perspectiva) e uma vista 3D, sem lona e sem chão;
+    na foto o alumínio sai escuro para aparecer no papel. Página 3 (deitada, só com caminhão escolhido): desenho da carga.
+12. **Desenho da carga.** Usa exatamente a regra da estimativa "cabe ou não cabe" (posições de 0,30 m na traseira, torres
+    maiores primeiro na posição menos carregada; depois o volume das peças menores). Não é um plano de carga: o texto avisa.

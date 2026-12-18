@@ -270,3 +270,23 @@ export function lerDados(json: string | null | undefined): DadosProjeto {
     return { S, passo: Number(v.passo) || 0, alcancado: Number(v.alcancado) || 0, gerado: !!v.gerado };
   } catch { return novo; }
 }
+
+export interface Posicao { pecas: number[]; total: number }
+/**
+ * Como as torres Q30 ficam no caminhão, na mesma regra da estimativa de `avaliar`: a traseira tem posições de 0,30 m
+ * (largura x altura) e cada torre, da maior para a menor, vai para a posição menos carregada.
+ * Serve para desenhar a carga; não muda nenhuma conta.
+ */
+export function posicoesTorres(c: Calculo, k: Caminhao): { nW: number; nH: number; posicoes: Posicao[] } {
+  const nW = Math.floor(k.W / 0.3 + 1e-6), nH = Math.floor(k.H / 0.3 + 1e-6);
+  const posicoes: Posicao[] = Array.from({ length: nW * nH }, () => ({ pecas: [], total: 0 }));
+  const pcs: number[] = [];
+  Object.entries(c.Q).forEach(([l, n]) => { for (let i = 0; i < n; i++) pcs.push(+l); });
+  pcs.sort((a, b) => b - a);
+  pcs.forEach((p) => {
+    let i = 0;
+    for (let j = 1; j < posicoes.length; j++) if (posicoes[j].total < posicoes[i].total) i = j;
+    posicoes[i].pecas.push(p); posicoes[i].total += p;
+  });
+  return { nW, nH, posicoes };
+}

@@ -141,3 +141,20 @@ body[data-apresentacao] main { padding: 1.5rem 2rem !important; }
   .tabela { font-size: 10pt; }
   main { padding: 0 !important; margin: 0 !important; }
 }
+
+/* ---------- Folha impressa do projeto (relação + desenho + caminhão) ---------- */
+.folha-impressao { display: none; }
+.tabela-impressa { font-size: 9pt; }
+.tabela-impressa th { background: #20365F; color: white; padding: 3px 6px; border: 1px solid #20365F; }
+.tabela-impressa td { padding: 2px 6px; border: 1px solid #b8c0cc; }
+.tabela-impressa tbody tr:nth-child(even) td { background: #f3f5f9; }
+.caixa { display: inline-block; width: 11px; height: 11px; border: 1.3px solid #333; vertical-align: middle; }
+@page desenho { size: A4 landscape; margin: 8mm; }
+@media print {
+  body.imprimindo > *:not(.folha-impressao) { display: none !important; }
+  body.imprimindo .folha-impressao { display: block; }
+  .folha-impressao * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .folha-impressao section + section { break-before: page; }
+  .folha-impressao .pagina-desenho { page: desenho; }
+  .folha-impressao .desenhos { height: 168mm; }
+}
