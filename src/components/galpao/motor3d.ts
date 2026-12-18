@@ -205,10 +205,9 @@ cam.position.set(20,12,-20);ctl.target.set(0,2,10);ctl.update();
 let raf=0;(function loop(){raf=requestAnimationFrame(loop);ctl.update();rd.render(sc,cam);})();
 
 
-/* Fotos para impressão: vistas em projeção ortogonal (sem perspectiva), sem lona e sem chão, fundo branco. */
+/* Fotos para impressão: vistas em projeção ortogonal (sem perspectiva), sem lona e sem chão, nas mesmas cores do 3D. */
 function fotos(tam2){if(!raiz||!DIM)return null;const d=DIM,bg=sc.background,lv=lona?lona.visible:false,cv=chao.visible,pr=rd.getPixelRatio(),out={};
-const alC=MAT.alu.color.getHex(),alM=MAT.alu.metalness;MAT.alu.color.setHex(0x1c2430);MAT.alu.metalness=0.1;
-sc.background=new THREE.Color(0xffffff);chao.visible=false;if(lona)lona.visible=false;rd.setPixelRatio(1);
+const alC=MAT.alu.color.getHex(),alM=MAT.alu.metalness;MAT.alu.color.setHex(0x7d8a99);MAT.alu.metalness=0.3;sc.background=new THREE.Color(0xeef1f5);chao.visible=false;if(lona)lona.visible=false;rd.setPixelRatio(1);
 const tirar=(k,c)=>{const[w,h]=tam2[k];rd.setSize(w,h,false);c.updateProjectionMatrix();rd.render(sc,c);out[k]=rd.domElement.toDataURL("image/png");};
 const orto=(k,larg,alt,pos,alvo,up)=>{const[w,h]=tam2[k],asp=w/h;let hw=larg/2*1.06,hh=alt/2*1.06;if(hw/hh<asp)hw=hh*asp;else hh=hw/asp;
 const c=new THREE.OrthographicCamera(-hw,hw,hh,-hh,0.1,1000);c.up.set(...up);c.position.set(...pos);c.lookAt(...alvo);tirar(k,c);};

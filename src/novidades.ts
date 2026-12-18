@@ -9,6 +9,15 @@ export interface Versao {
 
 export const NOVIDADES: Versao[] = [
   {
+    versao: "1.1.1",
+    data: "2026-12-18",
+    titulo: "Desenho de montagem mais limpo",
+    itens: [
+      "A folha de desenho agora traz só as vistas que ajudam na montagem: de cima, lateral e frente (a vista 3D saiu da impressão).",
+      "Os desenhos saem nas mesmas cores do 3D da tela, com os cubos coloridos nas emendas.",
+    ],
+  },
+  {
     versao: "1.1.0",
     data: "2026-12-18",
     titulo: "Impressão para os montadores e carga no caminhão",

@@ -12,7 +12,7 @@ import DesenhoCarga from "./DesenhoCarga";
 export interface InfoProjeto { nome: string; local: string; dataEvento: string; observacao: string }
 
 /** Tamanho das fotos (px), na proporção do espaço de cada uma na página deitada. */
-export const TAMANHO_FOTOS = { topo: [1600, 800], lateral: [1600, 800], frente: [1100, 820], perspectiva: [1100, 820] } as const;
+export const TAMANHO_FOTOS = { topo: [2400, 700], lateral: [1600, 820], frente: [1100, 820] } as const;
 
 const m1 = (n: number) => fmt(Math.round(n * 100) / 100);
 const dataBR = (iso: string) => (iso ? iso.split("-").reverse().join("/") : "—");
@@ -98,8 +98,7 @@ export default function FolhaImpressao({ info, S, c, fotos }: { info: InfoProjet
       <section className="pagina-desenho">
         <Cabecalho titulo="Desenho de montagem (sem lona)" info={info} S={S} />
         <div className="desenhos grid grid-cols-[1.45fr_1fr] grid-rows-2 gap-2">
-          <Foto src={fotos?.topo} titulo="Vista superior (de cima)" detalhe={d ? `${m1(d.W)} m (eixo das colunas) × ${m1(d.L)} m` : ""} />
-          <Foto src={fotos?.perspectiva} titulo="Vista 3D" detalhe={`${c.nT} tesouras, ${c.cols} colunas`} />
+          <div className="col-span-2 grid min-h-0"><Foto src={fotos?.topo} titulo="Vista superior (de cima)" detalhe={d ? `${m1(d.W)} m (eixo das colunas) × ${m1(d.L)} m · ${c.nT} tesouras, ${c.cols} colunas` : ""} /></div>
           <Foto src={fotos?.lateral} titulo="Lateral" detalhe={d ? `comprimento ${m1(d.L)} m · coluna ${S.colH} m (${S.colComp.map(fmt).join(" + ")} m)` : ""} />
           <Foto src={fotos?.frente} titulo="Frente" detalhe={d ? `largura ${m1(d.W)} m · cumeeira a ${m1(Math.round(d.H * 10) / 10)} m · meia tesoura ${S.meia.map(fmt).join(" + ")} m` : ""} />
         </div>

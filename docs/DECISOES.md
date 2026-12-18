@@ -27,3 +27,6 @@
     na foto o alumínio sai escuro para aparecer no papel. Página 3 (deitada, só com caminhão escolhido): desenho da carga.
 12. **Desenho da carga.** Usa exatamente a regra da estimativa "cabe ou não cabe" (posições de 0,30 m na traseira, torres
     maiores primeiro na posição menos carregada; depois o volume das peças menores). Não é um plano de carga: o texto avisa.
+13. **Sem vista 3D na impressão (1.1.1).** Pedido do gestor: a folha de desenho fica só com topo, lateral e frente,
+    nas cores do 3D da tela (alumínio e cubos coloridos), com a estrutura um pouco mais escura para aparecer no papel.
+    O 3D continua na tela; ele roda no navegador e não usa o banco de dados.
