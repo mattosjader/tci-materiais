@@ -9,6 +9,15 @@ export interface Versao {
 
 export const NOVIDADES: Versao[] = [
   {
+    versao: "1.1.2",
+    data: "2026-12-18",
+    titulo: "PDF em 2 páginas e vistas iguais ao 3D",
+    itens: [
+      "O PDF agora tem 2 páginas: relação e desenho de montagem. A carga no caminhão fica só na tela.",
+      "As vistas de cima, lateral e frente saem iguais ao 3D da tela (cores, chão e luz), em alta resolução.",
+    ],
+  },
+  {
     versao: "1.1.1",
     data: "2026-12-18",
     titulo: "Desenho de montagem mais limpo",

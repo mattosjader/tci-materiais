@@ -205,9 +205,9 @@ cam.position.set(20,12,-20);ctl.target.set(0,2,10);ctl.update();
 let raf=0;(function loop(){raf=requestAnimationFrame(loop);ctl.update();rd.render(sc,cam);})();
 
 
-/* Fotos para impressão: vistas em projeção ortogonal (sem perspectiva), sem lona e sem chão, nas mesmas cores do 3D. */
+/* Fotos para impressão: vistas em projeção ortogonal (sem perspectiva), sem lona, iguais ao 3D da tela (mesmas cores, chão e luz), em alta resolução. */
 function fotos(tam2){if(!raiz||!DIM)return null;const d=DIM,bg=sc.background,lv=lona?lona.visible:false,cv=chao.visible,pr=rd.getPixelRatio(),out={};
-const alC=MAT.alu.color.getHex(),alM=MAT.alu.metalness;MAT.alu.color.setHex(0x7d8a99);MAT.alu.metalness=0.3;sc.background=new THREE.Color(0xeef1f5);chao.visible=false;if(lona)lona.visible=false;rd.setPixelRatio(1);
+const alM=MAT.alu.metalness,ex=rd.toneMappingExposure;MAT.alu.metalness=0.6;rd.toneMappingExposure=ex*0.62;if(lona)lona.visible=false;rd.setPixelRatio(2);
 const tirar=(k,c)=>{const[w,h]=tam2[k];rd.setSize(w,h,false);c.updateProjectionMatrix();rd.render(sc,c);out[k]=rd.domElement.toDataURL("image/png");};
 const orto=(k,larg,alt,pos,alvo,up)=>{const[w,h]=tam2[k],asp=w/h;let hw=larg/2*1.06,hh=alt/2*1.06;if(hw/hh<asp)hw=hh*asp;else hh=hw/asp;
 const c=new THREE.OrthographicCamera(-hw,hw,hh,-hh,0.1,1000);c.up.set(...up);c.position.set(...pos);c.lookAt(...alvo);tirar(k,c);};
@@ -217,7 +217,7 @@ if(tam2.topo)orto("topo",L,2*xe,[0,d.H+80,d.L/2],[0,0,d.L/2],[1,0,0]);
 if(tam2.frente)orto("frente",2*xe,H,[0,H/2,-150],[0,H/2,d.L/2],[0,1,0]);
 if(tam2.lateral)orto("lateral",L,H,[-150,H/2,d.L/2],[0,H/2,d.L/2],[0,1,0]);
 if(tam2.perspectiva){const[w,h]=tam2.perspectiva,p=new THREE.PerspectiveCamera(38,w/h,0.1,400),[pp,tt]=VW(d)["3d"];p.position.set(...pp);p.lookAt(...tt);tirar("perspectiva",p);}
-}finally{MAT.alu.color.setHex(alC);MAT.alu.metalness=alM;sc.background=bg;chao.visible=cv;if(lona)lona.visible=lv;rd.setPixelRatio(pr);tam();rd.render(sc,cam);}
+}finally{MAT.alu.metalness=alM;rd.toneMappingExposure=ex;sc.background=bg;chao.visible=cv;if(lona)lona.visible=lv;rd.setPixelRatio(pr);tam();rd.render(sc,cam);}
 return{...out,dim:{W:d.W,L:d.L,H:d.H,Hc:d.Hc}};}
 return{fotos,montar:montar3D,limpar:limpar3D,vista,lona(on){lonaOn=on;if(lona)lona.visible=on;},destruir(){cancelAnimationFrame(raf);ro.disconnect();limpar3D();ctl.dispose();rd.dispose();rd.domElement.remove();}};
 

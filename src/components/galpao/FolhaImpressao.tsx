@@ -1,13 +1,12 @@
 "use client";
 // Folha impressa / PDF do projeto: 1) relação, amarrações e observações; 2) desenho de montagem (topo, frente,
-// lateral e 3D, sem lona); 3) carga no caminhão escolhido. Só aparece na impressão (ver .folha-impressao no CSS).
+// lateral, sem lona). Só aparece na impressão (ver .folha-impressao no CSS).
 import { createPortal } from "react-dom";
 import Logo from "@/components/Logo";
 import {
   CAMINHOES, amarracoes, fmt, linhas, observacoes, tituloGalpao, type Calculo, type Galpao,
 } from "@/domain/galpao";
 import type { Fotos } from "./motor3d";
-import DesenhoCarga from "./DesenhoCarga";
 
 export interface InfoProjeto { nome: string; local: string; dataEvento: string; observacao: string }
 
@@ -104,13 +103,6 @@ export default function FolhaImpressao({ info, S, c, fotos }: { info: InfoProjet
         </div>
       </section>
 
-      {/* ---------------- Página 3: caminhão ---------------- */}
-      {k && (
-        <section className="pagina-desenho">
-          <Cabecalho titulo={`Carga no caminhão: ${k.n}`} info={info} S={S} />
-          <DesenhoCarga S={S} c={c} k={k} impresso />
-        </section>
-      )}
     </div>,
     document.body,
   );

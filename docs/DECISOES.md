@@ -30,3 +30,6 @@
 13. **Sem vista 3D na impressão (1.1.1).** Pedido do gestor: a folha de desenho fica só com topo, lateral e frente,
     nas cores do 3D da tela (alumínio e cubos coloridos), com a estrutura um pouco mais escura para aparecer no papel.
     O 3D continua na tela; ele roda no navegador e não usa o banco de dados.
+14. **PDF em 2 páginas (1.1.2).** Pedido do gestor: a carga no caminhão não sai no PDF (continua na tela).
+    As vistas saem iguais ao 3D da tela (mesmas cores, chão e luz), em resolução dobrada, com a exposição um pouco
+    menor para o alumínio aparecer no papel.
