@@ -1,0 +1,1857 @@
+[
+ {
+  "S": {
+   "larg": 15,
+   "comp": 30,
+   "nG": 4,
+   "nP": 0,
+   "meia": [
+    2,
+    5
+   ],
+   "ligG": [
+    5,
+    2
+   ],
+   "ligP": [
+    5
+   ],
+   "colH": 5,
+   "colComp": [
+    5
+   ],
+   "fech": {
+    "10x3": 0,
+    "8x2,5": 0,
+    "6x3": 0,
+    "5x3": 0,
+    "4x2,5": 0
+   },
+   "test": 1,
+   "am": {
+    "tP": 3,
+    "tM": 2,
+    "c5": true,
+    "calha": true,
+    "aterr": 1
+   },
+   "cam": null
+  },
+  "opcoes": [
+   {
+    "a": 4,
+    "b": 0,
+    "f": 30.5,
+    "d": 0.5
+   },
+   {
+    "a": 3,
+    "b": 1,
+    "f": 28.5,
+    "d": 1.5
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "f": 32,
+    "d": 2
+   },
+   {
+    "a": 2,
+    "b": 2,
+    "f": 26.5,
+    "d": 3.5
+   }
+  ],
+  "c": {
+   "nT": 5,
+   "nV": 4,
+   "cols": 10,
+   "cP": 4,
+   "cM": 6,
+   "Q": {
+    "2": 22,
+    "5": 32
+   },
+   "TB": {
+    "5": 24,
+    "6": 0
+   },
+   "tc": [
+    5
+   ],
+   "nAm": 24,
+   "tir": 0,
+   "tuboAlg": 28,
+   "algema": 28,
+   "c5": 6,
+   "c16": 34,
+   "cat": 45,
+   "fincos": 26,
+   "paraf": 400,
+   "em": 100,
+   "talhas": 12,
+   "talG": false,
+   "cord": 60,
+   "pres": 1,
+   "calha": 10,
+   "q20": 4,
+   "cum": 5,
+   "grau": 10,
+   "sap": 10,
+   "sl": 10,
+   "pau": 10,
+   "desc": 10,
+   "baldes": 2
+  },
+  "linhas": [
+   [
+    "6M",
+    0
+   ],
+   [
+    "5M",
+    32
+   ],
+   [
+    "4M",
+    0
+   ],
+   [
+    "3M",
+    0
+   ],
+   [
+    "2M",
+    22
+   ],
+   [
+    "1,5M",
+    0
+   ],
+   [
+    "1M",
+    0
+   ],
+   [
+    "20CM",
+    4
+   ],
+   [
+    "Cumeeira BH",
+    5
+   ],
+   [
+    "Grau BH",
+    10
+   ],
+   [
+    "Sapata",
+    10
+   ],
+   [
+    "Sleeve",
+    10
+   ],
+   [
+    "Pau de Carga",
+    10
+   ],
+   [
+    "LONAS 10X10 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "LONAS 10X5 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 10M",
+    0
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 10M",
+    0
+   ],
+   [
+    "LONAS 15X7 Q30 (DUAS ÁGUAS)",
+    4
+   ],
+   [
+    "LONAS 15X5 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 15M",
+    1
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 15M",
+    1
+   ],
+   [
+    "Tubo 6m",
+    0
+   ],
+   [
+    "Tubo 5m",
+    24
+   ],
+   [
+    "Tubo 4m",
+    0
+   ],
+   [
+    "Tubo c/Algema",
+    28
+   ],
+   [
+    "Descanso",
+    10
+   ],
+   [
+    "Talhas P (5 m)",
+    12
+   ],
+   [
+    "Fincos",
+    26
+   ],
+   [
+    "Parafusos",
+    400
+   ],
+   [
+    "Cordinha",
+    "60m"
+   ],
+   [
+    "Presilha",
+    "01 pct"
+   ],
+   [
+    "Cinta 16m",
+    34
+   ],
+   [
+    "Cinta 5m",
+    6
+   ],
+   [
+    "Catraca",
+    45
+   ],
+   [
+    "Algema",
+    28
+   ],
+   [
+    "Marreta",
+    2
+   ],
+   [
+    "Bengala c/PTA",
+    2
+   ],
+   [
+    "Aterramento",
+    1
+   ],
+   [
+    "Clawper",
+    "-"
+   ],
+   [
+    "Fechamentos 10x3",
+    0
+   ],
+   [
+    "Fechamentos 8x2,5",
+    0
+   ],
+   [
+    "Fechamentos 6x3",
+    0
+   ],
+   [
+    "Fechamentos 5x3",
+    0
+   ],
+   [
+    "Fechamentos 4x2,5",
+    0
+   ],
+   [
+    "Calha sleeve",
+    10
+   ]
+  ],
+  "amar": [
+   "03 tubos de 5 m para as colunas da ponta",
+   "02 tubos de 5 m para as colunas do meio",
+   "01 cinta de 5 m nas colunas do meio",
+   "02 fincos por sapata",
+   "01 cinta de 16 m ligando sleeve a sleeve",
+   "01 cinta de 16 m em cada aba das lonas para evitar que solte",
+   "Calhas de sleeve (1 por sleeve)",
+   "01 aterramento"
+  ],
+  "cams": [
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 6,
+    "nW": 8,
+    "nH": 9,
+    "ns": 72,
+    "pcs": 54,
+    "peso": 2433.1000000000004,
+    "vol": 3.9734,
+    "msg": "Cabe: sobram cerca de 6 m de 11 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 4,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 54,
+    "peso": 2433.1000000000004,
+    "vol": 3.9734,
+    "msg": "Cabe: sobram cerca de 4 m de 9 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 1,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 54,
+    "peso": 2433.1000000000004,
+    "vol": 3.9734,
+    "msg": "Cabe: sobram cerca de 1 m de 6 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 4.5,
+    "nW": 7,
+    "nH": 10,
+    "ns": 70,
+    "pcs": 54,
+    "peso": 2433.1000000000004,
+    "vol": 3.9734,
+    "msg": "Cabe: sobram cerca de 4,5 m de 9,5 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 2.9000000000000004,
+    "nW": 8,
+    "nH": 10,
+    "ns": 80,
+    "pcs": 54,
+    "peso": 2433.1000000000004,
+    "vol": 3.9734,
+    "msg": "Cabe: sobram cerca de 2,9 m de 7,9 m."
+   }
+  ]
+ },
+ {
+  "S": {
+   "larg": 15,
+   "comp": 42,
+   "nG": 4,
+   "nP": 2,
+   "meia": [
+    2,
+    5
+   ],
+   "ligG": [
+    5,
+    2
+   ],
+   "ligP": [
+    5
+   ],
+   "colH": 7,
+   "colComp": [
+    4,
+    3
+   ],
+   "fech": {
+    "10x3": 4,
+    "8x2,5": 0,
+    "6x3": 2,
+    "5x3": 1,
+    "4x2,5": 0
+   },
+   "test": 2,
+   "am": {
+    "tP": 4,
+    "tM": 2,
+    "c5": true,
+    "calha": true,
+    "aterr": 1
+   },
+   "cam": "mbb"
+  },
+  "opcoes": [
+   {
+    "a": 4,
+    "b": 2,
+    "f": 41.5,
+    "d": 0.5
+   },
+   {
+    "a": 5,
+    "b": 1,
+    "f": 43.5,
+    "d": 1.5
+   },
+   {
+    "a": 3,
+    "b": 3,
+    "f": 39.5,
+    "d": 2.5
+   },
+   {
+    "a": 6,
+    "b": 0,
+    "f": 45.5,
+    "d": 3.5
+   }
+  ],
+  "c": {
+   "nT": 7,
+   "nV": 6,
+   "cols": 14,
+   "cP": 4,
+   "cM": 10,
+   "Q": {
+    "2": 26,
+    "3": 14,
+    "4": 14,
+    "5": 32
+   },
+   "TB": {
+    "3": 36,
+    "4": 36,
+    "6": 10
+   },
+   "tc": [
+    4,
+    3
+   ],
+   "nAm": 36,
+   "tir": 0,
+   "tuboAlg": 76,
+   "algema": 76,
+   "c5": 10,
+   "c16": 46,
+   "cat": 61,
+   "fincos": 38,
+   "paraf": 650,
+   "em": 152,
+   "talhas": 16,
+   "talG": true,
+   "cord": 90,
+   "pres": 3,
+   "calha": 14,
+   "q20": 6,
+   "cum": 7,
+   "grau": 14,
+   "sap": 14,
+   "sl": 14,
+   "pau": 14,
+   "desc": 14,
+   "baldes": 4
+  },
+  "linhas": [
+   [
+    "6M",
+    0
+   ],
+   [
+    "5M",
+    32
+   ],
+   [
+    "4M",
+    14
+   ],
+   [
+    "3M",
+    14
+   ],
+   [
+    "2M",
+    26
+   ],
+   [
+    "1,5M",
+    0
+   ],
+   [
+    "1M",
+    0
+   ],
+   [
+    "20CM",
+    6
+   ],
+   [
+    "Cumeeira BH",
+    7
+   ],
+   [
+    "Grau BH",
+    14
+   ],
+   [
+    "Sapata",
+    14
+   ],
+   [
+    "Sleeve",
+    14
+   ],
+   [
+    "Pau de Carga",
+    14
+   ],
+   [
+    "LONAS 10X10 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "LONAS 10X5 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 10M",
+    0
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 10M",
+    0
+   ],
+   [
+    "LONAS 15X7 Q30 (DUAS ÁGUAS)",
+    4
+   ],
+   [
+    "LONAS 15X5 Q30 (DUAS ÁGUAS)",
+    2
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 15M",
+    2
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 15M",
+    2
+   ],
+   [
+    "Tubo 6m",
+    10
+   ],
+   [
+    "Tubo 4m",
+    36
+   ],
+   [
+    "Tubo 3m",
+    36
+   ],
+   [
+    "Tubo c/Algema",
+    76
+   ],
+   [
+    "Descanso",
+    14
+   ],
+   [
+    "Talhas G (10 m)",
+    16
+   ],
+   [
+    "Fincos",
+    38
+   ],
+   [
+    "Parafusos",
+    650
+   ],
+   [
+    "Cordinha",
+    "90m"
+   ],
+   [
+    "Presilha",
+    "03 pct"
+   ],
+   [
+    "Cinta 16m",
+    46
+   ],
+   [
+    "Cinta 5m",
+    10
+   ],
+   [
+    "Catraca",
+    61
+   ],
+   [
+    "Algema",
+    76
+   ],
+   [
+    "Marreta",
+    2
+   ],
+   [
+    "Bengala c/PTA",
+    2
+   ],
+   [
+    "Aterramento",
+    1
+   ],
+   [
+    "Clawper",
+    "-"
+   ],
+   [
+    "Fechamentos 10x3",
+    4
+   ],
+   [
+    "Fechamentos 8x2,5",
+    0
+   ],
+   [
+    "Fechamentos 6x3",
+    2
+   ],
+   [
+    "Fechamentos 5x3",
+    1
+   ],
+   [
+    "Fechamentos 4x2,5",
+    0
+   ],
+   [
+    "Calha sleeve",
+    14
+   ]
+  ],
+  "amar": [
+   "04 tubos (cada um com 4 m + 3 m) para as colunas da ponta",
+   "02 tubos (cada um com 4 m + 3 m) para as colunas do meio",
+   "01 cinta de 5 m nas colunas do meio",
+   "02 fincos por sapata",
+   "01 cinta de 16 m ligando sleeve a sleeve",
+   "01 cinta de 16 m em cada aba das lonas para evitar que solte",
+   "Calhas de sleeve (1 por sleeve)",
+   "Fechamentos conforme pedido (7)",
+   "01 aterramento"
+  ],
+  "cams": [
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 1.1237402597402597,
+    "ocup": 6.123740259740259,
+    "sobra": 4.876259740259741,
+    "nW": 8,
+    "nH": 9,
+    "ns": 72,
+    "pcs": 86,
+    "peso": 3711.25,
+    "vol": 6.5764000000000005,
+    "msg": "Cabe: sobram cerca de 4,8 m de 11 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 6,
+    "resto": 0.9091329156019183,
+    "ocup": 6.909132915601918,
+    "sobra": 2.0908670843980817,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 86,
+    "peso": 3711.25,
+    "vol": 6.5764000000000005,
+    "msg": "Cabe: sobram cerca de 2 m de 9 m."
+   },
+   {
+    "st": "no",
+    "bloco": 6,
+    "resto": 1.0247474747474747,
+    "ocup": 7.024747474747475,
+    "sobra": -1.0247474747474747,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 86,
+    "peso": 3711.25,
+    "vol": 6.5764000000000005,
+    "msg": "Não cabe: faltam cerca de 1,1 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 1.2865723905723907,
+    "ocup": 6.286572390572391,
+    "sobra": 3.213427609427609,
+    "nW": 7,
+    "nH": 10,
+    "ns": 70,
+    "pcs": 86,
+    "peso": 3711.25,
+    "vol": 6.5764000000000005,
+    "msg": "Cabe: sobram cerca de 3,2 m de 9,5 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0.6379797979797982,
+    "ocup": 5.637979797979798,
+    "sobra": 2.262020202020202,
+    "nW": 8,
+    "nH": 10,
+    "ns": 80,
+    "pcs": 86,
+    "peso": 3711.25,
+    "vol": 6.5764000000000005,
+    "msg": "Cabe: sobram cerca de 2,2 m de 7,9 m."
+   }
+  ]
+ },
+ {
+  "S": {
+   "larg": 10,
+   "comp": 26,
+   "nG": 2,
+   "nP": 1,
+   "meia": [
+    5
+   ],
+   "ligG": [
+    5,
+    5
+   ],
+   "ligP": [
+    5
+   ],
+   "colH": 4,
+   "colComp": [
+    4
+   ],
+   "fech": {
+    "10x3": 0,
+    "8x2,5": 0,
+    "6x3": 0,
+    "5x3": 0,
+    "4x2,5": 0
+   },
+   "test": 1,
+   "am": {
+    "tP": 3,
+    "tM": 2,
+    "c5": false,
+    "calha": false,
+    "aterr": 2
+   },
+   "cam": null
+  },
+  "opcoes": [
+   {
+    "a": 2,
+    "b": 1,
+    "f": 27,
+    "d": 1
+   },
+   {
+    "a": 1,
+    "b": 3,
+    "f": 27.5,
+    "d": 1.5
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "f": 22,
+    "d": 4
+   },
+   {
+    "a": 2,
+    "b": 0,
+    "f": 21.5,
+    "d": 4.5
+   }
+  ],
+  "c": {
+   "nT": 4,
+   "nV": 3,
+   "cols": 8,
+   "cP": 4,
+   "cM": 4,
+   "Q": {
+    "4": 8,
+    "5": 23
+   },
+   "TB": {
+    "4": 20,
+    "6": 8
+   },
+   "tc": [
+    4
+   ],
+   "nAm": 20,
+   "tir": 8,
+   "tuboAlg": 24,
+   "algema": 40,
+   "c5": 0,
+   "c16": 30,
+   "cat": 35,
+   "fincos": 16,
+   "paraf": 300,
+   "em": 67,
+   "talhas": 10,
+   "talG": false,
+   "cord": 45,
+   "pres": 1,
+   "calha": 0,
+   "q20": 3,
+   "cum": 4,
+   "grau": 8,
+   "sap": 8,
+   "sl": 8,
+   "pau": 8,
+   "desc": 8,
+   "baldes": 2
+  },
+  "linhas": [
+   [
+    "6M",
+    0
+   ],
+   [
+    "5M",
+    23
+   ],
+   [
+    "4M",
+    8
+   ],
+   [
+    "3M",
+    0
+   ],
+   [
+    "2M",
+    0
+   ],
+   [
+    "1,5M",
+    0
+   ],
+   [
+    "1M",
+    0
+   ],
+   [
+    "20CM",
+    3
+   ],
+   [
+    "Cumeeira BH",
+    4
+   ],
+   [
+    "Grau BH",
+    8
+   ],
+   [
+    "Sapata",
+    8
+   ],
+   [
+    "Sleeve",
+    8
+   ],
+   [
+    "Pau de Carga",
+    8
+   ],
+   [
+    "LONAS 10X10 Q30 (DUAS ÁGUAS)",
+    2
+   ],
+   [
+    "LONAS 10X5 Q30 (DUAS ÁGUAS)",
+    1
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 10M",
+    1
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 10M",
+    1
+   ],
+   [
+    "LONAS 15X7 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "LONAS 15X5 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 15M",
+    0
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 15M",
+    0
+   ],
+   [
+    "Tubo 6m",
+    8
+   ],
+   [
+    "Tubo 4m",
+    20
+   ],
+   [
+    "Tubo c/Algema",
+    24
+   ],
+   [
+    "Descanso",
+    8
+   ],
+   [
+    "Talhas P (5 m)",
+    10
+   ],
+   [
+    "Fincos",
+    16
+   ],
+   [
+    "Parafusos",
+    300
+   ],
+   [
+    "Cordinha",
+    "45m"
+   ],
+   [
+    "Presilha",
+    "01 pct"
+   ],
+   [
+    "Cinta 16m",
+    30
+   ],
+   [
+    "Cinta 5m",
+    0
+   ],
+   [
+    "Catraca",
+    35
+   ],
+   [
+    "Algema",
+    40
+   ],
+   [
+    "Marreta",
+    2
+   ],
+   [
+    "Bengala c/PTA",
+    2
+   ],
+   [
+    "Aterramento",
+    2
+   ],
+   [
+    "Clawper",
+    "-"
+   ],
+   [
+    "Fechamentos 10x3",
+    0
+   ],
+   [
+    "Fechamentos 8x2,5",
+    0
+   ],
+   [
+    "Fechamentos 6x3",
+    0
+   ],
+   [
+    "Fechamentos 5x3",
+    0
+   ],
+   [
+    "Fechamentos 4x2,5",
+    0
+   ],
+   [
+    "Calha sleeve",
+    0
+   ]
+  ],
+  "amar": [
+   "03 tubos de 4 m para as colunas da ponta",
+   "02 tubos de 4 m para as colunas do meio",
+   "02 fincos por sapata",
+   "01 cinta de 16 m ligando sleeve a sleeve",
+   "01 cinta de 16 m em cada aba das lonas para evitar que solte",
+   "Tubos em forma de tirante nos vãos de 10x10 (04 tubos de 6 m por vão)",
+   "02 aterramento"
+  ],
+  "cams": [
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 6,
+    "nW": 8,
+    "nH": 9,
+    "ns": 72,
+    "pcs": 31,
+    "peso": 1743,
+    "vol": 3.3362,
+    "msg": "Cabe: sobram cerca de 6 m de 11 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 4,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 31,
+    "peso": 1743,
+    "vol": 3.3362,
+    "msg": "Cabe: sobram cerca de 4 m de 9 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 1,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 31,
+    "peso": 1743,
+    "vol": 3.3362,
+    "msg": "Cabe: sobram cerca de 1 m de 6 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 4.5,
+    "nW": 7,
+    "nH": 10,
+    "ns": 70,
+    "pcs": 31,
+    "peso": 1743,
+    "vol": 3.3362,
+    "msg": "Cabe: sobram cerca de 4,5 m de 9,5 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0,
+    "ocup": 5,
+    "sobra": 2.9000000000000004,
+    "nW": 8,
+    "nH": 10,
+    "ns": 80,
+    "pcs": 31,
+    "peso": 1743,
+    "vol": 3.3362,
+    "msg": "Cabe: sobram cerca de 2,9 m de 7,9 m."
+   }
+  ]
+ },
+ {
+  "S": {
+   "larg": 15,
+   "comp": 30,
+   "nG": 3,
+   "nP": 2,
+   "meia": [
+    2,
+    5
+   ],
+   "ligG": [
+    5,
+    2
+   ],
+   "ligP": [
+    3,
+    2
+   ],
+   "colH": 9,
+   "colComp": [
+    5,
+    4
+   ],
+   "fech": {
+    "10x3": 0,
+    "8x2,5": 0,
+    "6x3": 0,
+    "5x3": 0,
+    "4x2,5": 0
+   },
+   "test": 1,
+   "am": {
+    "tP": 3,
+    "tM": 2,
+    "c5": true,
+    "calha": true,
+    "aterr": 1
+   },
+   "cam": null
+  },
+  "opcoes": [
+   {
+    "a": 4,
+    "b": 0,
+    "f": 30.5,
+    "d": 0.5
+   },
+   {
+    "a": 3,
+    "b": 1,
+    "f": 28.5,
+    "d": 1.5
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "f": 32,
+    "d": 2
+   },
+   {
+    "a": 2,
+    "b": 2,
+    "f": 26.5,
+    "d": 3.5
+   }
+  ],
+  "c": {
+   "nT": 6,
+   "nV": 5,
+   "cols": 12,
+   "cP": 4,
+   "cM": 8,
+   "Q": {
+    "2": 27,
+    "3": 6,
+    "4": 12,
+    "5": 33
+   },
+   "TB": {
+    "4": 28,
+    "5": 28,
+    "6": 0
+   },
+   "tc": [
+    5,
+    4
+   ],
+   "nAm": 28,
+   "tir": 0,
+   "tuboAlg": 60,
+   "algema": 60,
+   "c5": 8,
+   "c16": 38,
+   "cat": 51,
+   "fincos": 32,
+   "paraf": 550,
+   "em": 134,
+   "talhas": 14,
+   "talG": true,
+   "cord": 75,
+   "pres": 1,
+   "calha": 12,
+   "q20": 5,
+   "cum": 6,
+   "grau": 12,
+   "sap": 12,
+   "sl": 12,
+   "pau": 12,
+   "desc": 12,
+   "baldes": 3
+  },
+  "linhas": [
+   [
+    "6M",
+    0
+   ],
+   [
+    "5M",
+    33
+   ],
+   [
+    "4M",
+    12
+   ],
+   [
+    "3M",
+    6
+   ],
+   [
+    "2M",
+    27
+   ],
+   [
+    "1,5M",
+    0
+   ],
+   [
+    "1M",
+    0
+   ],
+   [
+    "20CM",
+    5
+   ],
+   [
+    "Cumeeira BH",
+    6
+   ],
+   [
+    "Grau BH",
+    12
+   ],
+   [
+    "Sapata",
+    12
+   ],
+   [
+    "Sleeve",
+    12
+   ],
+   [
+    "Pau de Carga",
+    12
+   ],
+   [
+    "LONAS 10X10 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "LONAS 10X5 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 10M",
+    0
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 10M",
+    0
+   ],
+   [
+    "LONAS 15X7 Q30 (DUAS ÁGUAS)",
+    3
+   ],
+   [
+    "LONAS 15X5 Q30 (DUAS ÁGUAS)",
+    2
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 15M",
+    1
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 15M",
+    1
+   ],
+   [
+    "Tubo 6m",
+    0
+   ],
+   [
+    "Tubo 5m",
+    28
+   ],
+   [
+    "Tubo 4m",
+    28
+   ],
+   [
+    "Tubo c/Algema",
+    60
+   ],
+   [
+    "Descanso",
+    12
+   ],
+   [
+    "Talhas G (10 m)",
+    14
+   ],
+   [
+    "Fincos",
+    32
+   ],
+   [
+    "Parafusos",
+    550
+   ],
+   [
+    "Cordinha",
+    "75m"
+   ],
+   [
+    "Presilha",
+    "01 pct"
+   ],
+   [
+    "Cinta 16m",
+    38
+   ],
+   [
+    "Cinta 5m",
+    8
+   ],
+   [
+    "Catraca",
+    51
+   ],
+   [
+    "Algema",
+    60
+   ],
+   [
+    "Marreta",
+    2
+   ],
+   [
+    "Bengala c/PTA",
+    2
+   ],
+   [
+    "Aterramento",
+    1
+   ],
+   [
+    "Clawper",
+    "-"
+   ],
+   [
+    "Fechamentos 10x3",
+    0
+   ],
+   [
+    "Fechamentos 8x2,5",
+    0
+   ],
+   [
+    "Fechamentos 6x3",
+    0
+   ],
+   [
+    "Fechamentos 5x3",
+    0
+   ],
+   [
+    "Fechamentos 4x2,5",
+    0
+   ],
+   [
+    "Calha sleeve",
+    12
+   ]
+  ],
+  "amar": [
+   "03 tubos (cada um com 5 m + 4 m) para as colunas da ponta",
+   "02 tubos (cada um com 5 m + 4 m) para as colunas do meio",
+   "01 cinta de 5 m nas colunas do meio",
+   "02 fincos por sapata",
+   "01 cinta de 16 m ligando sleeve a sleeve",
+   "01 cinta de 16 m em cada aba das lonas para evitar que solte",
+   "Calhas de sleeve (1 por sleeve)",
+   "01 aterramento"
+  ],
+  "cams": [
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0.49453246753246727,
+    "ocup": 5.494532467532467,
+    "sobra": 5.505467532467533,
+    "nW": 8,
+    "nH": 9,
+    "ns": 72,
+    "pcs": 78,
+    "peso": 3338.75,
+    "vol": 5.278949999999999,
+    "msg": "Cabe: sobram cerca de 5,5 m de 11 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 1.0372667763503338,
+    "ocup": 6.037266776350334,
+    "sobra": 2.962733223649666,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 78,
+    "peso": 3338.75,
+    "vol": 5.278949999999999,
+    "msg": "Cabe: sobram cerca de 2,9 m de 9 m."
+   },
+   {
+    "st": "no",
+    "bloco": 5,
+    "resto": 1.169176136363636,
+    "ocup": 6.169176136363636,
+    "sobra": -0.16917613636363615,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 78,
+    "peso": 3338.75,
+    "vol": 5.278949999999999,
+    "msg": "Não cabe: faltam cerca de 0,2 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0.6340606060606058,
+    "ocup": 5.634060606060606,
+    "sobra": 3.865939393939394,
+    "nW": 7,
+    "nH": 10,
+    "ns": 70,
+    "pcs": 78,
+    "peso": 3338.75,
+    "vol": 5.278949999999999,
+    "msg": "Cabe: sobram cerca de 3,8 m de 9,5 m."
+   },
+   {
+    "st": "ok",
+    "bloco": 5,
+    "resto": 0.02624999999999983,
+    "ocup": 5.02625,
+    "sobra": 2.8737500000000002,
+    "nW": 8,
+    "nH": 10,
+    "ns": 80,
+    "pcs": 78,
+    "peso": 3338.75,
+    "vol": 5.278949999999999,
+    "msg": "Cabe: sobram cerca de 2,8 m de 7,9 m."
+   }
+  ]
+ },
+ {
+  "S": {
+   "larg": 10,
+   "comp": 61,
+   "nG": 4,
+   "nP": 3,
+   "meia": [
+    5
+   ],
+   "ligG": [
+    6,
+    4
+   ],
+   "ligP": [
+    5
+   ],
+   "colH": 12,
+   "colComp": [
+    6,
+    6
+   ],
+   "fech": {
+    "10x3": 9,
+    "8x2,5": 2,
+    "6x3": 0,
+    "5x3": 0,
+    "4x2,5": 3
+   },
+   "test": 0,
+   "am": {
+    "tP": 3,
+    "tM": 2,
+    "c5": true,
+    "calha": true,
+    "aterr": 1
+   },
+   "cam": null
+  },
+  "opcoes": [
+   {
+    "a": 4,
+    "b": 3,
+    "f": 59,
+    "d": 2
+   },
+   {
+    "a": 6,
+    "b": 0,
+    "f": 63.5,
+    "d": 2.5
+   },
+   {
+    "a": 5,
+    "b": 1,
+    "f": 58.5,
+    "d": 2.5
+   },
+   {
+    "a": 5,
+    "b": 2,
+    "f": 64,
+    "d": 3
+   }
+  ],
+  "c": {
+   "nT": 8,
+   "nV": 7,
+   "cols": 16,
+   "cP": 4,
+   "cM": 12,
+   "Q": {
+    "4": 12,
+    "5": 25,
+    "6": 44
+   },
+   "TB": {
+    "6": 106
+   },
+   "tc": [
+    6,
+    6
+   ],
+   "nAm": 36,
+   "tir": 16,
+   "tuboAlg": 76,
+   "algema": 108,
+   "c5": 12,
+   "c16": 64,
+   "cat": 81,
+   "fincos": 44,
+   "paraf": 650,
+   "em": 157,
+   "talhas": 18,
+   "talG": true,
+   "cord": 105,
+   "pres": 3,
+   "calha": 16,
+   "q20": 7,
+   "cum": 8,
+   "grau": 16,
+   "sap": 16,
+   "sl": 16,
+   "pau": 16,
+   "desc": 16,
+   "baldes": 4
+  },
+  "linhas": [
+   [
+    "6M",
+    44
+   ],
+   [
+    "5M",
+    25
+   ],
+   [
+    "4M",
+    12
+   ],
+   [
+    "3M",
+    0
+   ],
+   [
+    "2M",
+    0
+   ],
+   [
+    "1,5M",
+    0
+   ],
+   [
+    "1M",
+    0
+   ],
+   [
+    "20CM",
+    7
+   ],
+   [
+    "Cumeeira BH",
+    8
+   ],
+   [
+    "Grau BH",
+    16
+   ],
+   [
+    "Sapata",
+    16
+   ],
+   [
+    "Sleeve",
+    16
+   ],
+   [
+    "Pau de Carga",
+    16
+   ],
+   [
+    "LONAS 10X10 Q30 (DUAS ÁGUAS)",
+    4
+   ],
+   [
+    "LONAS 10X5 Q30 (DUAS ÁGUAS)",
+    3
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 10M",
+    0
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 10M",
+    0
+   ],
+   [
+    "LONAS 15X7 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "LONAS 15X5 Q30 (DUAS ÁGUAS)",
+    0
+   ],
+   [
+    "TESTEIRA FÊMEA - C/ ABA 15M",
+    0
+   ],
+   [
+    "TESTEIRA MACHO - S/ ABA 15M",
+    0
+   ],
+   [
+    "Tubo 6m",
+    106
+   ],
+   [
+    "Tubo 4m",
+    0
+   ],
+   [
+    "Tubo c/Algema",
+    76
+   ],
+   [
+    "Descanso",
+    16
+   ],
+   [
+    "Talhas G (10 m)",
+    18
+   ],
+   [
+    "Fincos",
+    44
+   ],
+   [
+    "Parafusos",
+    650
+   ],
+   [
+    "Cordinha",
+    "105m"
+   ],
+   [
+    "Presilha",
+    "03 pct"
+   ],
+   [
+    "Cinta 16m",
+    64
+   ],
+   [
+    "Cinta 5m",
+    12
+   ],
+   [
+    "Catraca",
+    81
+   ],
+   [
+    "Algema",
+    108
+   ],
+   [
+    "Marreta",
+    2
+   ],
+   [
+    "Bengala c/PTA",
+    2
+   ],
+   [
+    "Aterramento",
+    1
+   ],
+   [
+    "Clawper",
+    "-"
+   ],
+   [
+    "Fechamentos 10x3",
+    9
+   ],
+   [
+    "Fechamentos 8x2,5",
+    2
+   ],
+   [
+    "Fechamentos 6x3",
+    0
+   ],
+   [
+    "Fechamentos 5x3",
+    0
+   ],
+   [
+    "Fechamentos 4x2,5",
+    3
+   ],
+   [
+    "Calha sleeve",
+    16
+   ]
+  ],
+  "amar": [
+   "03 tubos (cada um com 6 m + 6 m) para as colunas da ponta",
+   "02 tubos (cada um com 6 m + 6 m) para as colunas do meio",
+   "01 cinta de 5 m nas colunas do meio",
+   "02 fincos por sapata",
+   "01 cinta de 16 m ligando sleeve a sleeve",
+   "01 cinta de 16 m em cada aba das lonas para evitar que solte",
+   "Tubos em forma de tirante nos vãos de 10x10 (04 tubos de 6 m por vão)",
+   "Calhas de sleeve (1 por sleeve)",
+   "Fechamentos conforme pedido (14)",
+   "01 aterramento"
+  ],
+  "cams": [
+   {
+    "st": "ok",
+    "bloco": 9,
+    "resto": 0,
+    "ocup": 9,
+    "sobra": 2,
+    "nW": 8,
+    "nH": 9,
+    "ns": 72,
+    "pcs": 81,
+    "peso": 4725.45,
+    "vol": 8.520100000000003,
+    "msg": "Cabe: sobram cerca de 2 m de 11 m."
+   },
+   {
+    "st": "no",
+    "bloco": 10,
+    "resto": 0,
+    "ocup": 10,
+    "sobra": -1,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 81,
+    "peso": 4725.45,
+    "vol": 8.520100000000003,
+    "msg": "Não cabe: faltam cerca de 1 m."
+   },
+   {
+    "st": "no",
+    "bloco": 10,
+    "resto": 0,
+    "ocup": 10,
+    "sobra": -4,
+    "nW": 8,
+    "nH": 8,
+    "ns": 64,
+    "pcs": 81,
+    "peso": 4725.45,
+    "vol": 8.520100000000003,
+    "msg": "Não cabe: faltam cerca de 4 m."
+   },
+   {
+    "st": "ap",
+    "bloco": 9,
+    "resto": 0,
+    "ocup": 9,
+    "sobra": 0.5,
+    "nW": 7,
+    "nH": 10,
+    "ns": 70,
+    "pcs": 81,
+    "peso": 4725.45,
+    "vol": 8.520100000000003,
+    "msg": "Cabe apertado: sobra só cerca de 0,5 m."
+   },
+   {
+    "st": "no",
+    "bloco": 8,
+    "resto": 0,
+    "ocup": 8,
+    "sobra": -0.09999999999999964,
+    "nW": 8,
+    "nH": 10,
+    "ns": 80,
+    "pcs": 81,
+    "peso": 4725.45,
+    "vol": 8.520100000000003,
+    "msg": "Não cabe: faltam cerca de 0,1 m."
+   }
+  ]
+ }
+]

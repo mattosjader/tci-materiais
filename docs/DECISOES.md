@@ -1,0 +1,23 @@
+# Decisões — TCI Materiais
+
+1. **Origem (18/12/2026).** O sistema nasceu do arquivo `projeto-galpao-tci2.html` (uma página só, que guardava o projeto
+   apenas no navegador). Foi refeito no padrão do TCI Presença: Next.js, login, banco PostgreSQL (Neon na nuvem, PGlite no
+   computador), visual e ícone TCI, celular e aplicativo instalável. Nome escolhido pelo gestor: **TCI Materiais**.
+2. **Contas sem mudança.** As regras foram transcritas para `src/domain/galpao.ts` sem mudar nenhum número. O teste
+   `tests/galpao.test.ts` compara 5 cenários com o resultado do arquivo original (valores gerados rodando aquele arquivo).
+3. **3D sem mudança.** O desenho foi copiado do arquivo original para `motor3d.ts`; só mudou a ligação com a tela.
+   O three.js passou a vir do próprio sistema (pacote 0.128.0), não de site externo.
+4. **Correção — meia tesoura do galpão de 10 m (A CONFIRMAR COM O GESTOR).** No arquivo original, o passo "Tesoura e
+   ligações" do galpão de 10 m pedia meia tesoura de **10 m**, mas a dica do próprio arquivo diz "meia tesoura de 5 m",
+   o padrão já vinha com uma peça de 5 m e o 3D com 10 m ficaria com 20 m de largura. O sistema agora pede **5 m**
+   (15 m continua pedindo 7 m). As contas da relação não mudam com isso.
+5. **Projetos na nuvem.** Cada projeto guarda as respostas dos passos (JSON) e a relação é recalculada ao abrir. Assim,
+   se uma regra for corrigida, os projetos antigos mostram a relação corrigida ao reabrir.
+6. **Relação atualiza na hora.** No arquivo original, depois do OK nas amarrações, mudar um passo não atualizava a
+   relação até dar OK de novo. Agora a relação e o 3D acompanham as mudanças, desde que todas as somas de peças fechem.
+7. **Duas pessoas no mesmo projeto.** Cada gravação aumenta a "versão" do projeto. Quem tenta salvar uma versão velha
+   recebe aviso e nada é apagado.
+8. **Perfis.** Administrador (tudo, inclusive usuários), Projetos (cria, edita, duplica e arquiva), Consulta (só abre,
+   copia e imprime). Projeto arquivado fica só para consulta até ser desarquivado.
+9. **Coluna "OK" da relação.** Continua como no original: serve para conferir na hora e não é salva.
+10. **Fonte.** O arquivo original usava a fonte Archivo do Google; o sistema usa a mesma fonte dos outros sistemas TCI.

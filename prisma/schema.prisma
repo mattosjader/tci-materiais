@@ -1,0 +1,87 @@
+// PostgreSQL (Neon na nuvem; PGlite, o mesmo banco numa pasta, no computador).
+// As tabelas são criadas pelos arquivos de prisma/sql (em ordem) quando o sistema sobe.
+
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id               Int       @id @default(autoincrement())
+  nome             String
+  email            String    @unique
+  senhaHash        String
+  perfil           String // ADMIN | PROJETOS | CONSULTA
+  ativo            Boolean   @default(true)
+  trocarSenha      Boolean   @default(false)
+  tentativasFalhas Int       @default(0)
+  bloqueadoAte     DateTime?
+  criadoEm         DateTime  @default(now())
+  ultimoLogin      DateTime?
+  sessoes          Sessao[]
+  logs             LogAuditoria[]
+  criados          Projeto[] @relation("Criador")
+  alterados        Projeto[] @relation("Alterador")
+}
+
+model Sessao {
+  id        Int      @id @default(autoincrement())
+  tokenHash String   @unique
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  csrfToken String
+  criadaEm  DateTime @default(now())
+  expiraEm  DateTime
+
+  @@index([usuarioId])
+}
+
+model Parametro {
+  chave String @id
+  valor String
+}
+
+// Projeto de galpão Q30: as respostas dos passos ficam em "dados" (JSON). A relação de materiais é recalculada
+// a partir delas, então mudar uma regra de cálculo vale também para os projetos antigos ao reabrir.
+model Projeto {
+  id            Int       @id @default(autoincrement())
+  nome          String // cliente / evento
+  local         String?
+  dataEvento    String? // AAAA-MM-DD
+  observacao    String?
+  dados         String // JSON com as respostas dos passos
+  resumo        String // ex.: "Galpão 15 x 30,5 m, coluna 5 m"
+  versao        Int       @default(1) // para não perder a alteração de outra máquina
+  arquivado     Boolean   @default(false)
+  criadoPorId   Int?
+  criadoPor     Usuario?  @relation("Criador", fields: [criadoPorId], references: [id], onDelete: SetNull)
+  alteradoPorId Int?
+  alteradoPor   Usuario?  @relation("Alterador", fields: [alteradoPorId], references: [id], onDelete: SetNull)
+  criadoEm      DateTime  @default(now())
+  atualizadoEm  DateTime  @default(now())
+
+  @@index([atualizadoEm])
+  @@index([arquivado])
+}
+
+model LogAuditoria {
+  id         Int      @id @default(autoincrement())
+  usuarioId  Int?
+  usuario    Usuario? @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
+  acao       String // CRIAR | EDITAR | ARQUIVAR | LOGIN | LOGIN_FALHA ...
+  entidade   String
+  entidadeId String?
+  antes      String? // JSON
+  depois     String? // JSON
+  motivo     String?
+  em         DateTime @default(now())
+
+  @@index([em])
+  @@index([entidade])
+  @@index([usuarioId])
+}

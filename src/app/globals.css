@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* Identidade visual TCI Group */
+@theme {
+  --color-tci-azul: #20365F;
+  --color-tci-ardosia: #667596;
+  --color-tci-amarelo: #FFC30A;
+  --color-tci-amarelo-claro: #FFDB6B;
+  --color-tci-cinza: #EDF0F6;
+}
+
+body {
+  background: #EDF0F6;
+  color: #1f2937;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+
+.cartao { padding: 1rem; background: white; border: 1px solid #e4e9f2; border-radius: 1.1rem; box-shadow: 0 1px 2px rgba(32,54,95,.05), 0 6px 18px -10px rgba(32,54,95,.18); }
+.kpi { position: relative; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; text-align: left; }
+.kpi:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -12px rgba(32,54,95,.35); }
+.kpi[aria-pressed="true"] { border-color: #FFC30A; box-shadow: 0 0 0 2px #FFC30A inset; }
+
+.chip { border: 1px solid #cfd5e1; border-radius: 999px; padding: .25rem .75rem; font-size: .8rem; background: white; color: #20365F; cursor: pointer; transition: background .15s; white-space: nowrap; }
+.chip:hover { background: #FFDB6B55; }
+.chip[aria-pressed="true"] { background: linear-gradient(135deg, #3D62AE, #20365F); color: white; border-color: #20365F; box-shadow: 0 4px 10px -5px rgba(32,54,95,.6); }
+
+.btn { display: inline-flex; align-items: center; gap: .45rem; border-radius: 999px; padding: .5rem 1.1rem; font-size: .85rem; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, background .15s ease; white-space: nowrap; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: none; }
+.btn:focus-visible, .chip:focus-visible, .menu-tci:focus-visible { outline: 3px solid #FFC30A; outline-offset: 2px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primario { background: linear-gradient(135deg, #3D62AE, #20365F); color: white; box-shadow: 0 6px 14px -6px rgba(32,54,95,.6); }
+.btn-primario:hover:not(:disabled) { filter: brightness(1.2); }
+.btn-amarelo { background: linear-gradient(135deg, #FFD85A, #FFC30A); color: #182A52; box-shadow: 0 6px 14px -6px rgba(214,158,0,.7); }
+.btn-verde { background: linear-gradient(135deg, #2BBD6C, #17864A); color: white; box-shadow: 0 6px 14px -6px rgba(23,134,74,.7); }
+.btn-amarelo:hover:not(:disabled) { filter: brightness(1.05); }
+.btn-borda { background: white; color: #20365F; border-color: #cfd8e8; box-shadow: 0 2px 6px -3px rgba(32,54,95,.25); }
+.btn-borda:hover:not(:disabled) { background: #f3f6fc; border-color: #9fb2d6; }
+.btn-perigo { background: #b42318; color: white; }
+
+.campo { border: 1px solid #cfd8e8; border-radius: .75rem; padding: .42rem .7rem; font-size: .85rem; background: white; transition: border-color .15s, box-shadow .15s; }
+.campo:focus { outline: 2px solid #FFC30A; outline-offset: 0; }
+.rotulo { display: block; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: #55648A; margin-bottom: .2rem; }
+
+.tabela { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.tabela thead th { background: linear-gradient(#35579C, #20365F); color: white; font-weight: 600; padding: .5rem .6rem; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+/* Título da coluna à esquerda por padrão; quem pede text-right/text-center (números) acompanha o conteúdo. Fica numa camada para não vencer essas classes. */
+@layer base { .tabela thead th { text-align: left; } }
+.tabela tbody td { padding: .45rem .6rem; border-bottom: 1px solid #edf0f5; vertical-align: top; }
+.tabela tbody tr:nth-child(even) td { background: #fafbfd; }
+.tabela tbody tr.clicavel { cursor: pointer; }
+.tabela tbody tr.clicavel:hover td { background: #fff7d6; }
+.tabela tbody tr.destaque td { background: #fff4e5 !important; }
+.tabela tbody tr.selecionada td { background: #e8eefb !important; }
+/* Celular: a primeira coluna (nome, O.S., veículo…) fica parada enquanto a tabela rola para o lado */
+@media (max-width: 767px) {
+  .tabela thead th:first-child { position: sticky; left: 0; z-index: 2; }
+  .tabela tbody td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 #edf0f5; }
+  .tabela tbody tr:nth-child(even) td:first-child { background: #fafbfd; }
+  .tabela { font-size: .78rem; }
+}
+
+.surgir { animation: surgir .3s ease-out both; }
+@keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Tons da TCI Locações (painel de Veículos enviado pelo gestor em 24/11/2026) */
+.lateral-tci { background: linear-gradient(90deg, #182A52 0%, #293B64 28%, #34466F 55%, #3E517A 100%); border-right: 2px solid #667596; }
+.barra-tci { background: linear-gradient(#20365F, #35579C 50%, #213762); color: white; }
+.menu-tci { display: flex; align-items: center; gap: .75rem; margin: 0 .8rem .3rem; padding: .34rem .9rem .34rem .4rem; font-size: .86rem; color: rgba(255,255,255,.92); border: 1px solid transparent; border-radius: 999px; transition: background .18s ease, transform .18s ease, box-shadow .18s ease; }
+.menu-tci .icone { display: grid; place-items: center; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 999px; background: rgba(255,255,255,.13); transition: background .18s ease; }
+.menu-tci:hover { background: rgba(255,255,255,.12); transform: translateX(3px); }
+.menu-tci:hover .icone { background: rgba(255,255,255,.22); }
+.menu-tci[aria-current="page"] { background: linear-gradient(135deg, #FFD85A, #FFC30A); color: #182A52; font-weight: 700; box-shadow: 0 8px 18px -8px rgba(255,195,10,.75); }
+.menu-tci[aria-current="page"] .icone { background: #20365F; color: #FFD85A; }
+
+.kpi-icone { position: absolute; top: .7rem; right: .7rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) { .btn, .kpi, .menu-tci { transition: none; } .btn:hover, .kpi:hover, .menu-tci:hover { transform: none !important; } }
+
+.recolhido .menu-tci { position: relative; justify-content: center; padding: .34rem; margin-inline: .8rem; }
+.recolhido .menu-tci:hover { transform: none; }
+.recolhido .alerta-menu { position: absolute; top: -.15rem; right: -.15rem; }
+@media (max-width: 1023px) { button.menu-tci { display: none; } }
+.logo-menu { transition: transform .18s ease, filter .18s ease; }
+.logo-menu:hover { transform: scale(1.04); filter: brightness(1.08); }
+.logo-menu:focus-visible { outline: 3px solid #FFC30A; outline-offset: 4px; }
+
+/* ---- Comuns aos sistemas TCI ---- */
+.btn-destaque { background: linear-gradient(135deg, #FFD85A, #FFC30A); color: #182A52; }
+.btn:not([class*="btn-"]) { background: white; color: #20365F; border-color: #cfd8e8; box-shadow: 0 2px 6px -3px rgba(32,54,95,.25); }
+.btn:not([class*="btn-"]):hover:not(:disabled) { background: #f3f6fc; border-color: #9fb2d6; }
+.chip:disabled { opacity: .4; cursor: default; }
+.kpi { cursor: pointer; }
+body[data-apresentacao] .oculto-apresentacao { display: none !important; }
+body[data-apresentacao] main { padding: 1.5rem 2rem !important; }
+.badge { display: inline-flex; min-width: 1.25rem; justify-content: center; border-radius: 999px; background: #FFC30A; color: #20365F; font-size: .7rem; font-weight: 700; padding: 0 .35rem; }
+.menu-tci[aria-current="page"] .badge { background: #20365F; color: #FFD85A; }
+.recolhido .badge { position: absolute; top: -.15rem; right: -.15rem; }
+
+
+/* ---------- Celular ---------- */
+@media (max-width: 767px) {
+  /* 16px: abaixo disso o iPhone dá zoom sozinho ao tocar no campo */
+  .campo { font-size: 16px; min-height: 2.65rem; max-width: 100%; min-width: 0; }
+  .btn { min-height: 2.65rem; justify-content: center; }
+  form.cartao > .campo { width: 100%; }
+  .chip { min-height: 2.5rem; padding-inline: .95rem; font-size: .85rem; }
+  .kpi:hover { transform: none; }
+
+  /* Filtros do topo: dois por linha, ocupando a largura toda */
+  .filtros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filtros:has(> label:nth-child(3):last-child) { grid-template-columns: 1.2fr .9fr 1.1fr; }
+  .filtros .campo { width: 100%; }
+  .filtros > label:has(input:not([type])), .filtros > label:has(input[type="search"]), .filtros > span { grid-column: 1 / -1; }
+  .filtros > span { padding: 0; text-align: center; }
+
+  /* Três números lado a lado em vez de um embaixo do outro */
+  .cartoes-juntos .cartao { padding: .6rem; }
+  .cartoes-juntos .rotulo { font-size: .62rem; letter-spacing: 0; }
+  .cartoes-juntos .cartao > div:nth-child(3) { display: none; }
+
+  /* Tabela que vira um cartão por linha; cada célula traz o nome da coluna em data-rotulo */
+  .tabela-cartoes, .tabela-cartoes tbody { display: block; }
+  .cartao:has(> .tabela-cartoes) { padding: 0; }
+  .tabela-cartoes thead { display: none; }
+  .tabela-cartoes tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; padding: .75rem .9rem; border-bottom: 1px solid #e4e9f2; font-size: .85rem; }
+  .tabela-cartoes tbody tr td, .tabela-cartoes tbody tr td:first-child, .tabela-cartoes tbody tr:nth-child(even) td:first-child { display: block; position: static; width: auto; min-width: 0; max-width: 100%; padding: 0; border: 0; box-shadow: none; background: transparent !important; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .tabela-cartoes tbody tr td.principal { order: -1; flex: 1 0 100%; font-size: .95rem; font-weight: 600; }
+  .tabela-cartoes tbody tr td.linha-toda, .tabela-cartoes tbody tr td[colspan] { flex: 1 0 100%; }
+  .tabela-cartoes td[data-rotulo]::before { content: attr(data-rotulo) ": "; color: #667596; font-family: "Segoe UI", system-ui, sans-serif; font-size: .78rem; font-weight: 400; }
+  .tabela-cartoes tbody tr td:empty { display: none; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  body { background: white !important; color: black !important; }
+  .nao-imprimir { display: none !important; }
+  .cartao { box-shadow: none !important; border-color: #ccc !important; break-inside: avoid; }
+  .tabela thead th { background: #20365F !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tabela { font-size: 10pt; }
+  main { padding: 0 !important; margin: 0 !important; }
+}
