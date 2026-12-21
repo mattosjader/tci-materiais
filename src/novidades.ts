@@ -9,6 +9,16 @@ export interface Versao {
 
 export const NOVIDADES: Versao[] = [
   {
+    versao: "1.3.0",
+    data: "2026-12-21",
+    titulo: "Desenho técnico de montagem",
+    itens: [
+      "A página do desenho virou um desenho técnico, no estilo dos projetos de montagem: treliças Q30 com as diagonais, em escala.",
+      "Planta (vista de cima), frente e lateral com cotas em metros: vãos, eixo a eixo, comprimento total, peças das ligações e da meia tesoura, altura da coluna e da cumeeira.",
+      "Tesouras numeradas a partir da frente e nomes das peças na vista de frente.",
+    ],
+  },
+  {
     versao: "1.2.0",
     data: "2026-12-21",
     titulo: "PDF colorido e desenho com legendas",

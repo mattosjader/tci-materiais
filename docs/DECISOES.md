@@ -38,3 +38,7 @@
     Uma impressora preto e branco imprime o papel em cinza: isso é da impressora, o arquivo continua colorido.
 16. **Legendas nas vistas.** Os pontos vêm das mesmas medidas que montam o 3D; tesouras numeradas a partir da frente (T1).
     Na lateral e no topo as ligações apontadas são as do primeiro vão (os outros vãos repetem).
+17. **Desenho técnico 2D (1.3.0).** Pedido do gestor, com um desenho de referência: as vistas do PDF deixam de ser
+    fotos do 3D e passam a ser desenho técnico em SVG (treliças com diagonais, cotas com traço e número, ex.: "7,50").
+    As medidas vêm das mesmas contas do 3D (DesenhoTecnico.tsx: geometria). Cotas de eixo a eixo; o vão aparece como
+    7,50 (ligação de 7 m + conexões). O 3D continua só na tela.

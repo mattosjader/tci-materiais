@@ -8,8 +8,8 @@ import { salvarProjeto } from "@/app/(app)/projetos/acoes";
 import Passos from "./Passos";
 import Galpao3D from "./Galpao3D";
 import { Caminhoes, Relacao } from "./Resultado";
-import FolhaImpressao, { TAMANHO_FOTOS } from "./FolhaImpressao";
-import type { Cena3D, Fotos } from "./motor3d";
+import FolhaImpressao from "./FolhaImpressao";
+import type { Cena3D } from "./motor3d";
 
 export interface ProjetoTela {
   id?: number; versao?: number; nome: string; local: string; dataEvento: string; observacao: string; dados: string;
@@ -30,7 +30,7 @@ export default function EditorProjeto({ projeto, podeEditar }: { projeto: Projet
   const tempo = useRef(0);
   const chaveSujo = useRef(Symbol("projeto"));
   const cena = useRef<Cena3D | null>(null);
-  const [folha, setFolha] = useState<{ fotos: Fotos | null } | null>(null);
+  const [folha, setFolha] = useState(false);
   const [gerandoPdf, setGerandoPdf] = useState(false);
 
   const avisar = useCallback((m: string) => { setAviso(m); window.clearTimeout(tempo.current); tempo.current = window.setTimeout(() => setAviso(""), 2200); }, []);
@@ -53,9 +53,7 @@ export default function EditorProjeto({ projeto, podeEditar }: { projeto: Projet
 
   /** Monta a folha (relação + desenho de montagem) e espera as imagens ficarem prontas. */
   async function montarFolha() {
-    let fotos: Fotos | null = null;
-    try { fotos = cena.current?.fotos(TAMANHO_FOTOS as unknown as Record<string, [number, number]>) ?? null; } catch (e) { console.error(e); }
-    setFolha({ fotos });
+    setFolha(true);
     await quadro();
     await Promise.all([...document.querySelectorAll<HTMLImageElement>(".folha-impressao img")].map((i) => i.decode().catch(() => undefined)));
   }
@@ -156,7 +154,7 @@ export default function EditorProjeto({ projeto, podeEditar }: { projeto: Projet
         </div>
       </div>
 
-      {folha && c && <FolhaImpressao info={info} S={S} c={c} fotos={folha.fotos} />}
+      {folha && c && <FolhaImpressao info={info} S={S} c={c} />}
       <div role="status" aria-live="polite" className={`pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-tci-azul px-4 py-2.5 text-sm text-white shadow-lg transition-opacity motion-reduce:transition-none ${aviso ? "opacity-100" : "opacity-0"}`}>{aviso}</div>
     </div>
   );

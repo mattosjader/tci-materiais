@@ -1,19 +1,15 @@
 "use client";
-// Folha impressa / PDF do projeto: 1) relação, amarrações e observações; 2) desenho de montagem (topo, frente,
-// lateral, sem lona). Só aparece na impressão (ver .folha-impressao no CSS).
+// Folha impressa / PDF do projeto: 1) relação, amarrações e observações; 2) desenho técnico de montagem
+// (planta, frente e lateral, com cotas). Só aparece na impressão (ver .folha-impressao no CSS).
 import { createPortal } from "react-dom";
 import Logo from "@/components/Logo";
 import {
   CAMINHOES, amarracoes, fmt, linhas, observacoes, tituloGalpao, type Calculo, type Galpao,
 } from "@/domain/galpao";
-import type { Fotos } from "./motor3d";
+import { VistaFrente, VistaLateral, VistaPlanta, geometria, cotaTxt } from "./DesenhoTecnico";
 
 export interface InfoProjeto { nome: string; local: string; dataEvento: string; observacao: string }
 
-/** Tamanho das fotos (px), na proporção do espaço de cada uma na página deitada. */
-export const TAMANHO_FOTOS = { topo: [1600, 850], frente: [1170, 850], lateral: [2800, 720] } as const;
-
-const m1 = (n: number) => fmt(Math.round(n * 100) / 100);
 const dataBR = (iso: string) => (iso ? iso.split("-").reverse().join("/") : "—");
 
 function Cabecalho({ titulo, info, S }: { titulo: string; info: InfoProjeto; S: Galpao }) {
@@ -29,24 +25,21 @@ function Cabecalho({ titulo, info, S }: { titulo: string; info: InfoProjeto; S: 
   );
 }
 
-function Foto({ src, titulo, detalhe }: { src?: string; titulo: string; detalhe: string }) {
+function Vista({ titulo, detalhe, children }: { titulo: string; detalhe: string; children: React.ReactNode }) {
   return (
     <figure className="flex min-h-0 flex-col rounded border border-gray-300 p-1.5">
       <figcaption className="mb-1 text-[9pt]"><b className="text-tci-azul">{titulo}</b> <span className="text-gray-600">· {detalhe}</span></figcaption>
-      {src
-        // eslint-disable-next-line @next/next/no-img-element
-        ? <img src={src} alt={titulo} className="min-h-0 w-full flex-1 object-contain" />
-        : <div className="grid flex-1 place-items-center text-[9pt] text-gray-500">Desenho indisponível neste aparelho</div>}
+      <div className="min-h-0 flex-1">{children}</div>
     </figure>
   );
 }
 
-export default function FolhaImpressao({ info, S, c, fotos }: { info: InfoProjeto; S: Galpao; c: Calculo; fotos: Fotos | null }) {
+export default function FolhaImpressao({ info, S, c }: { info: InfoProjeto; S: Galpao; c: Calculo }) {
   const itens = linhas(S, c).filter(([, q]) => q && q !== "-");
   const metade = Math.ceil(itens.length / 2);
   const colunas = [itens.slice(0, metade), itens.slice(metade)];
   const k = CAMINHOES.find((x) => x.id === S.cam);
-  const d = fotos?.dim;
+  const g = geometria(S);
   const obs = observacoes(S, c);
 
   return createPortal(
@@ -95,18 +88,18 @@ export default function FolhaImpressao({ info, S, c, fotos }: { info: InfoProjet
 
       {/* ---------------- Página 2: desenho ---------------- */}
       <section className="pagina-desenho">
-        <Cabecalho titulo="Desenho de montagem (sem lona)" info={info} S={S} />
-        <div className="desenhos grid grid-cols-[1.37fr_1fr] grid-rows-[1.15fr_1fr] gap-2">
-          <Foto src={fotos?.topo} titulo="Vista superior (de cima)" detalhe={d ? `${m1(d.W)} m (eixo das colunas) × ${m1(d.L)} m · ${c.nT} tesouras, ${c.cols} colunas` : ""} />
-          <Foto src={fotos?.frente} titulo="Frente" detalhe={d ? `largura ${m1(d.W)} m · cumeeira a ${m1(Math.round(d.H * 10) / 10)} m · meia tesoura ${S.meia.map(fmt).join(" + ")} m` : ""} />
-          <div className="col-span-2 grid min-h-0"><Foto src={fotos?.lateral} titulo="Lateral" detalhe={d ? `comprimento ${m1(d.L)} m · coluna ${S.colH} m (${S.colComp.map(fmt).join(" + ")} m)` : ""} /></div>
+        <Cabecalho titulo="Desenho de montagem" info={info} S={S} />
+        <div className="desenhos grid grid-cols-[1.37fr_1fr] grid-rows-[1.1fr_1fr] gap-2">
+          <Vista titulo="Planta (vista de cima)" detalhe={`${cotaTxt(2 * g.Xs)} m (eixo) × ${cotaTxt(g.L)} m · ${c.nT} tesouras, ${c.cols} colunas`}><VistaPlanta S={S} /></Vista>
+          <Vista titulo="Frente" detalhe={`meia tesoura ${S.meia.map(fmt).join(" + ")} m · coluna ${S.colComp.map(fmt).join(" + ")} m`}><VistaFrente S={S} /></Vista>
+          <div className="col-span-2 grid min-h-0"><Vista titulo="Lateral" detalhe={`${g.vaos.length} vãos · ligações ${S.ligG.map(fmt).join(" + ")} m`}><VistaLateral S={S} /></Vista></div>
         </div>
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[8.5pt] text-gray-700">
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[8.5pt] text-gray-700">
           <span className="font-bold text-tci-azul">Como ler:</span>
-          <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full border-2 border-tci-azul bg-[#F5B800] align-middle" />ponto amarelo = peça indicada</span>
-          <span><span className="mr-1 inline-block rounded bg-tci-azul px-1 text-[7pt] font-semibold text-white">Nome</span>caixa azul = nome e tamanho da peça</span>
-          <span><span className="mr-1 inline-block rounded bg-[#F5B800] px-1 text-[7pt] font-bold text-tci-azul">T1</span>tesoura 1 = a da frente</span>
-          <span><span className="mr-1 font-bold text-[#B42318]">↔</span>vermelho = medida</span>
+          <span>medidas em metros, de eixo a eixo</span>
+          <span><span className="mr-1 inline-grid h-4 w-4 place-items-center rounded-full border border-tci-azul bg-[#F5B800] align-middle text-[6pt] font-bold text-tci-azul">T1</span>tesoura 1 = a da frente</span>
+          <span><span className="mr-1 inline-block h-2.5 w-4 border border-tci-azul bg-[#dde5f3] align-middle" />conexões (sleeve, cumeeira)</span>
+          <span><span className="mr-1 inline-block h-2.5 w-4 bg-tci-azul align-middle" />sapata e pau de carga</span>
         </p>
       </section>
 
