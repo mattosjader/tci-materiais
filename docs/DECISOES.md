@@ -33,3 +33,8 @@
 14. **PDF em 2 páginas (1.1.2).** Pedido do gestor: a carga no caminhão não sai no PDF (continua na tela).
     As vistas saem iguais ao 3D da tela (mesmas cores, chão e luz), em resolução dobrada, com a exposição um pouco
     menor para o alumínio aparecer no papel.
+15. **PDF gerado no navegador (1.2.0).** Botão "Baixar PDF" monta o arquivo com jsPDF a partir da própria folha
+    (imagem de cada página), então sai colorido mesmo que a impressora padrão seja preto e branco. O botão "Imprimir" continua.
+    Uma impressora preto e branco imprime o papel em cinza: isso é da impressora, o arquivo continua colorido.
+16. **Legendas nas vistas.** Os pontos vêm das mesmas medidas que montam o 3D; tesouras numeradas a partir da frente (T1).
+    Na lateral e no topo as ligações apontadas são as do primeiro vão (os outros vãos repetem).

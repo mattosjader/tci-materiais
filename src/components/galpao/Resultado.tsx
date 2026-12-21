@@ -12,15 +12,18 @@ async function copiar(texto: string, avisar: (m: string) => void, msg: string) {
   try { await navigator.clipboard.writeText(texto); avisar(msg); } catch { avisar("Não deu para copiar aqui"); }
 }
 
-export function Relacao({ S, c, avisar, imprimir }: { S: Galpao; c: Calculo; avisar: (m: string) => void; imprimir: () => void }) {
+export function Relacao({ S, c, avisar, imprimir, baixarPdf, gerandoPdf }: { S: Galpao; c: Calculo; avisar: (m: string) => void; imprimir: () => void; baixarPdf: () => void; gerandoPdf: boolean }) {
   const [conferidos, setConferidos] = useState<Record<string, boolean>>({});
   return (
     <section className="cartao">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
         <div>
-          <div className="mb-2 flex items-start justify-between gap-2">
-            <h2 className="text-base font-bold text-tci-azul">Relação - {tituloGalpao(S).replace(/^Galpão/, "galpão")}</h2>
-            <button type="button" className="btn btn-primario nao-imprimir shrink-0" onClick={imprimir} title="Imprime ou salva em PDF: relação, desenho de montagem e carga no caminhão"><Icone nome="imprimir" className="h-4 w-4" />Imprimir / PDF</button>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="min-w-[14rem] flex-1 text-base font-bold text-tci-azul">Relação - {tituloGalpao(S).replace(/^Galpão/, "galpão")}</h2>
+            <div className="nao-imprimir flex shrink-0 flex-wrap gap-2">
+              <button type="button" className="btn btn-primario" onClick={baixarPdf} disabled={gerandoPdf} title="Gera o arquivo PDF colorido: relação e desenho de montagem"><Icone nome="baixar" className="h-4 w-4" />{gerandoPdf ? "Gerando PDF..." : "Baixar PDF"}</button>
+              <button type="button" className="btn btn-borda" onClick={imprimir} title="Abre a impressão do navegador"><Icone nome="imprimir" className="h-4 w-4" />Imprimir</button>
+            </div>
           </div>
           <table className="tabela">
             <thead><tr><th>Q30</th><th className="w-20 text-center">Total</th><th className="nao-imprimir w-14 text-center">OK</th></tr></thead>

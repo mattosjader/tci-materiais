@@ -11,7 +11,7 @@ import type { Fotos } from "./motor3d";
 export interface InfoProjeto { nome: string; local: string; dataEvento: string; observacao: string }
 
 /** Tamanho das fotos (px), na proporção do espaço de cada uma na página deitada. */
-export const TAMANHO_FOTOS = { topo: [2400, 700], lateral: [1600, 820], frente: [1100, 820] } as const;
+export const TAMANHO_FOTOS = { topo: [1600, 850], frente: [1170, 850], lateral: [2800, 720] } as const;
 
 const m1 = (n: number) => fmt(Math.round(n * 100) / 100);
 const dataBR = (iso: string) => (iso ? iso.split("-").reverse().join("/") : "—");
@@ -96,11 +96,18 @@ export default function FolhaImpressao({ info, S, c, fotos }: { info: InfoProjet
       {/* ---------------- Página 2: desenho ---------------- */}
       <section className="pagina-desenho">
         <Cabecalho titulo="Desenho de montagem (sem lona)" info={info} S={S} />
-        <div className="desenhos grid grid-cols-[1.45fr_1fr] grid-rows-2 gap-2">
-          <div className="col-span-2 grid min-h-0"><Foto src={fotos?.topo} titulo="Vista superior (de cima)" detalhe={d ? `${m1(d.W)} m (eixo das colunas) × ${m1(d.L)} m · ${c.nT} tesouras, ${c.cols} colunas` : ""} /></div>
-          <Foto src={fotos?.lateral} titulo="Lateral" detalhe={d ? `comprimento ${m1(d.L)} m · coluna ${S.colH} m (${S.colComp.map(fmt).join(" + ")} m)` : ""} />
+        <div className="desenhos grid grid-cols-[1.37fr_1fr] grid-rows-[1.15fr_1fr] gap-2">
+          <Foto src={fotos?.topo} titulo="Vista superior (de cima)" detalhe={d ? `${m1(d.W)} m (eixo das colunas) × ${m1(d.L)} m · ${c.nT} tesouras, ${c.cols} colunas` : ""} />
           <Foto src={fotos?.frente} titulo="Frente" detalhe={d ? `largura ${m1(d.W)} m · cumeeira a ${m1(Math.round(d.H * 10) / 10)} m · meia tesoura ${S.meia.map(fmt).join(" + ")} m` : ""} />
+          <div className="col-span-2 grid min-h-0"><Foto src={fotos?.lateral} titulo="Lateral" detalhe={d ? `comprimento ${m1(d.L)} m · coluna ${S.colH} m (${S.colComp.map(fmt).join(" + ")} m)` : ""} /></div>
         </div>
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[8.5pt] text-gray-700">
+          <span className="font-bold text-tci-azul">Como ler:</span>
+          <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full border-2 border-tci-azul bg-[#F5B800] align-middle" />ponto amarelo = peça indicada</span>
+          <span><span className="mr-1 inline-block rounded bg-tci-azul px-1 text-[7pt] font-semibold text-white">Nome</span>caixa azul = nome e tamanho da peça</span>
+          <span><span className="mr-1 inline-block rounded bg-[#F5B800] px-1 text-[7pt] font-bold text-tci-azul">T1</span>tesoura 1 = a da frente</span>
+          <span><span className="mr-1 font-bold text-[#B42318]">↔</span>vermelho = medida</span>
+        </p>
       </section>
 
     </div>,

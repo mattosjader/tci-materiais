@@ -9,6 +9,17 @@ export interface Versao {
 
 export const NOVIDADES: Versao[] = [
   {
+    versao: "1.2.0",
+    data: "2026-12-21",
+    titulo: "PDF colorido e desenho com legendas",
+    itens: [
+      "Novo botão “Baixar PDF”: o arquivo é gerado no próprio sistema e sai sempre colorido, sem depender da impressora.",
+      "As vistas de cima, frente e lateral agora têm o nome e o tamanho de cada peça apontados (coluna, sapata, sleeve, pau de carga, meia tesoura, cumeeira, ligações).",
+      "Tesouras numeradas a partir da frente (T1, T2...) e medidas em vermelho: vãos, comprimento total, eixo das colunas, altura da coluna e da cumeeira.",
+      "Legenda “Como ler” no rodapé da página do desenho.",
+    ],
+  },
+  {
     versao: "1.1.2",
     data: "2026-12-18",
     titulo: "PDF em 2 páginas e vistas iguais ao 3D",

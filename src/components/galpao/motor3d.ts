@@ -173,8 +173,8 @@ const out=[];by.forEach((gs,m)=>out.push([mesclar(gs),m]));G=null;return out;}
 const CACHE={};function mod(k,fn){return CACHE[k]||(CACHE[k]=modelo(fn));}
 /* torre Q30 centrada (eixo no meio da face) */
 const torreQ=l=>mod('q'+l,()=>{const s=new THREE.Group();G.add(s);const pv=G;G=s;B.q30({C:l*100,F:30,V:50});G=pv;s.position.y=-0.15;});
-let raiz=null,lona=null,lonaOn=true,DIM=null;
-function limpar3D(){if(raiz){sc.remove(raiz);raiz.traverse(o=>{if(o.isInstancedMesh)o.dispose&&o.dispose();});raiz=null;}lona=null;DIM=null;}
+let raiz=null,lona=null,lonaOn=true,DIM=null,ETQ=null;
+function limpar3D(){if(raiz){sc.remove(raiz);raiz.traverse(o=>{if(o.isInstancedMesh)o.dispose&&o.dispose();});raiz=null;}lona=null;DIM=null;ETQ=null;}
 function montar3D(S){limpar3D();const gv=S.larg===15?7:10;raiz=new THREE.Group();sc.add(raiz);
 const lotes=new Map();const por=(k,m,mt)=>{if(!lotes.has(k))lotes.set(k,{m,a:[]});lotes.get(k).a.push(mt);};
 const a15=15*Math.PI/180,ca=Math.cos(a15),sa=Math.sin(a15),Lh=soma(S.meia),Xs=0.45+Lh*ca+0.26,colL=soma(S.colComp),Hc=0.05+colL,yS=Hc-0.25;
@@ -198,25 +198,66 @@ const gl=new THREE.BufferGeometry(),pts=[];const quad=(a,b,c,d)=>pts.push(...a,.
 [-1,1].forEach(sd=>{const n=12;for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,xx=t=>sd*xe*(1-t),yy=t=>yE+(yR-yE)*t-Math.sin(t*Math.PI)*0.08;quad([xx(t0),yy(t0),z0],[xx(t1),yy(t1),z0],[xx(t1),yy(t1),z1],[xx(t0),yy(t0),z1]);}});
 [z0,z1].forEach(z=>{pts.push(-xe,yE,z,xe,yE,z,0,yR,z);});
 gl.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));gl.computeVertexNormals();lona=new THREE.Mesh(gl,LONM);lona.visible=lonaOn;raiz.add(lona);
-DIM={W:2*Xs,L:Ltot,H:yR,Hc};const medida='Eixo das colunas: '+fmt(Math.round(2*Xs*100)/100)+' m x '+fmt(Ltot)+' m - cumeeira a '+fmt(Math.round(yR*10)/10)+' m';vista('3d');return medida;}
+DIM={W:2*Xs,L:Ltot,H:yR,Hc};try{ETQ=gerarEtq(S,{Xs,Hc,yS,yCum,zT,vaos,ca,sa,Ltot,colL});}catch(e){console.error(e);ETQ=null;}const medida='Eixo das colunas: '+fmt(Math.round(2*Xs*100)/100)+' m x '+fmt(Ltot)+' m - cumeeira a '+fmt(Math.round(yR*10)/10)+' m';vista('3d');return medida;}
 const VW=d=>({'3d':[[d.W*1.1+d.L*0.35,d.H*1.6+d.L*0.25,-d.L*0.45],[0,d.H*0.45,d.L/2]],fr:[[0,d.H*0.6,-Math.max(d.W,d.L)*0.9-6],[0,d.H*0.5,d.L/2]],la:[[Math.max(d.W,d.L)*1.0+6,d.H*0.6,d.L/2],[0,d.H*0.5,d.L/2]],to:[[0.01,Math.max(d.W,d.L)*1.5+8,d.L/2],[0,0,d.L/2]]});
 function vista(k){if(!DIM)return;const[p,t]=VW(DIM)[k];cam.position.set(...p);ctl.target.set(...t);ctl.update();}
 cam.position.set(20,12,-20);ctl.target.set(0,2,10);ctl.update();
 let raf=0;(function loop(){raf=requestAnimationFrame(loop);ctl.update();rd.render(sc,cam);})();
 
 
-/* Fotos para impressão: vistas em projeção ortogonal (sem perspectiva), sem lona, iguais ao 3D da tela (mesmas cores, chão e luz), em alta resolução. */
+/* Etiquetas das vistas impressas: o que apontar em cada vista (pontos do 3D) e as cotas. Tesouras numeradas a partir da frente. */
+function gerarEtq(S,g){const{Xs,Hc,yS,yCum,zT,vaos,ca,sa,Ltot,colL}=g,f=fmt,E={frente:{modo:"lados",rot:[],cot:[]},lateral:{modo:"linhas",rot:[],cot:[]},topo:{modo:"linhas",rot:[],cot:[]}};
+const fr=E.frente,la=E.lateral,to=E.topo,z1=zT.length>1?zT[1]:0,za=0.25;
+let y=0.05;S.colComp.forEach(p=>{fr.rot.push({p:[-Xs,y+p/2,0],t:"Coluna Q30 "+f(p)+" m"});y+=p;});
+fr.rot.push({p:[-Xs,0.04,0],t:"Sapata + fincos"});fr.rot.push({p:[-Xs,Hc-0.5,0],t:"Sleeve + grau"});fr.rot.push({p:[-Xs,Hc+0.05,0],t:"Pau de carga"});
+let acc=0;S.meia.forEach(p=>{fr.rot.push({p:[(Xs-0.45)-(acc+p/2)*ca,yS+(acc+p/2)*sa,0],t:"Meia tesoura "+f(p)+" m"});acc+=p;});
+fr.rot.push({p:[0.25,yCum,0],t:"Cumeeira BH"});
+fr.cot.push({a:[Xs,0,0],b:[-Xs,0,0],t:"Eixo das colunas "+f(2*Xs)+" m",off:[0,0.075]});
+fr.cot.push({a:[-Xs+1.1,0,0],b:[-Xs+1.1,Hc,0],t:"Coluna "+f(colL)+" m",off:[0,0]});
+fr.cot.push({a:[0,0,0],b:[0,yCum+0.15,0],t:"Altura da cumeeira "+f(Math.round((yCum+0.15)*10)/10)+" m",off:[0,0]});
+zT.forEach((z,i)=>{la.rot.push({p:[-Xs,yS+0.15,z],t:"T"+(i+1),num:1,lin:0});to.rot.push({p:[Xs,yS,z],t:"T"+(i+1),num:1,lin:0});});
+if(zT.length>1){const lg=S.nG?S.ligG:S.ligP;let a2=0;lg.forEach(p=>{la.rot.push({p:[-Xs,yS,za+a2+p/2],t:"Ligação "+f(p)+" m",lin:1});to.rot.push({p:[-Xs,yS,za+a2+p/2],t:"Ligação lateral "+f(p)+" m",lin:1});a2+=p;});
+let a3=0.39;lg.forEach(p=>{if(a3===0.39)to.rot.push({p:[0,yCum+0.15,a3+p/2],t:"Ligação da cumeeira",lin:1});a3+=p;});
+la.rot.push({p:[-Xs,Hc*0.45,zT[zT.length-1]],t:"Coluna "+f(colL)+" m",lin:1});}
+for(let i=0;i<vaos.length;i++){la.cot.push({a:[-Xs,0,zT[i]],b:[-Xs,0,zT[i+1]],t:"Vão "+f(vaos[i])+" m",off:[0,0.045]});to.cot.push({a:[-Xs,0,zT[i]],b:[-Xs,0,zT[i+1]],t:"Vão "+f(vaos[i])+" m",off:[0,0.05]});}
+la.cot.push({a:[-Xs,0,0],b:[-Xs,0,Ltot],t:"Comprimento total "+f(Ltot)+" m",off:[0,0.11]});
+to.cot.push({a:[-Xs,0,-0.7],b:[Xs,0,-0.7],t:"Eixo "+f(2*Xs)+" m",off:[-0.012,0]});
+return E;}
+/* Desenha as etiquetas por cima da foto: pontos amarelos nas peças, linha até a caixa azul, cotas com setas. */
+function etiquetar(cv,c,E){const W=cv.width,H=cv.height,x=cv.getContext("2d"),fs=Math.round(Math.min(H*0.036,W*0.024)),pad=fs*0.4,bh=fs+pad*2,AZ="#20365F",AM="#F5B800";
+const pr=p=>{const v=new THREE.Vector3(...p).project(c);return[(v.x+1)/2*W,(1-v.y)/2*H];};
+x.font="600 "+fs+"px 'Segoe UI',Arial,sans-serif";x.textBaseline="middle";x.lineJoin="round";
+const caixa=(cx,cy,t,num)=>{const w=x.measureText(t).width+pad*2;x.fillStyle=num?AM:AZ;x.strokeStyle=num?AZ:"#fff";x.lineWidth=fs*0.1;x.beginPath();x.roundRect(cx-w/2,cy-bh/2,w,bh,fs*0.3);x.fill();x.stroke();x.fillStyle=num?AZ:"#fff";x.textAlign="center";x.fillText(t,cx,cy+fs*0.04);return w;};
+const ponto=([px,py])=>{x.fillStyle=AM;x.strokeStyle=AZ;x.lineWidth=fs*0.12;x.beginPath();x.arc(px,py,fs*0.28,0,7);x.fill();x.stroke();};
+const linha=(a,b)=>{x.strokeStyle=AZ;x.lineWidth=fs*0.1;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();};
+/* cotas */
+E.cot.forEach(k=>{let a=pr(k.a),b=pr(k.b);const o=[k.off[0]*W,k.off[1]*H];const A=[a[0]+o[0],a[1]+o[1]],B=[b[0]+o[0],b[1]+o[1]];
+x.strokeStyle="#B42318";x.lineWidth=fs*0.08;x.setLineDash([fs*0.3,fs*0.25]);if(o[0]||o[1]){x.beginPath();x.moveTo(...a);x.lineTo(...A);x.moveTo(...b);x.lineTo(...B);x.stroke();}x.setLineDash([]);
+x.lineWidth=fs*0.11;x.beginPath();x.moveTo(...A);x.lineTo(...B);x.stroke();const ang=Math.atan2(B[1]-A[1],B[0]-A[0]),s=fs*0.5;
+[[A,ang],[B,ang+Math.PI]].forEach(([P,g])=>{x.fillStyle="#B42318";x.beginPath();x.moveTo(...P);x.lineTo(P[0]+s*Math.cos(g+0.4),P[1]+s*Math.sin(g+0.4));x.lineTo(P[0]+s*Math.cos(g-0.4),P[1]+s*Math.sin(g-0.4));x.fill();});
+const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,vert=Math.abs(B[1]-A[1])>Math.abs(B[0]-A[0]);x.save();x.translate(mx,my);if(vert)x.rotate(-Math.PI/2);
+const w=x.measureText(k.t).width+pad*2;x.fillStyle="#fff";x.strokeStyle="#B42318";x.lineWidth=fs*0.07;x.beginPath();x.roundRect(-w/2,-bh/2,w,bh,fs*0.25);x.fill();x.stroke();x.fillStyle="#B42318";x.textAlign="center";x.fillText(k.t,0,fs*0.04);x.restore();});
+/* etiquetas */
+const it=E.rot.map(r=>({...r,a:pr(r.p),w:x.measureText(r.t).width+pad*2}));
+if(E.modo==="lados"){const xs=it.map(r=>r.a[0]),mn=Math.min(...xs),mxx=Math.max(...xs),meio=(mn+mxx)/2,gap=W*0.035;
+[it.filter(r=>r.a[0]<meio),it.filter(r=>r.a[0]>=meio)].forEach((g,lado)=>{g.sort((p,q)=>p.a[1]-q.a[1]);let yy=-1e9;g.forEach(r=>{r.y=Math.max(r.a[1],yy+bh*1.3);yy=r.y;});
+const sob=g.length?g[g.length-1].y+bh-H:0;if(sob>0)g.forEach(r=>r.y-=sob);
+g.forEach(r=>{const cx=lado?Math.min(W-r.w/2-4,mxx+gap+r.w/2):Math.max(r.w/2+4,mn-gap-r.w/2),ex=lado?cx-r.w/2:cx+r.w/2;linha(r.a,[ex,r.y]);ponto(r.a);caixa(cx,r.y,r.t,r.num);});});}
+else{[0,1].forEach(lin=>{const g=it.filter(r=>(r.lin||0)===lin).sort((p,q)=>p.a[0]-q.a[0]);const cy=lin?H-bh*0.9:bh*0.9;let xx=-1e9;
+g.forEach(r=>{r.x=Math.max(r.a[0],xx+r.w/2+fs*0.5);xx=r.x+r.w/2;});const sob=g.length?g[g.length-1].x+g[g.length-1].w/2-W+4:0;if(sob>0)g.forEach(r=>r.x-=sob);
+g.forEach(r=>{linha(r.a,[r.x,cy+(lin?-bh/2:bh/2)]);ponto(r.a);caixa(r.x,cy,r.t,r.num);});});}}
+/* Fotos para impressão: vistas em projeção ortogonal (sem perspectiva), sem lona, iguais ao 3D da tela, com etiquetas e cotas. */
 function fotos(tam2){if(!raiz||!DIM)return null;const d=DIM,bg=sc.background,lv=lona?lona.visible:false,cv=chao.visible,pr=rd.getPixelRatio(),out={};
 const alM=MAT.alu.metalness,ex=rd.toneMappingExposure;MAT.alu.metalness=0.6;rd.toneMappingExposure=ex*0.62;if(lona)lona.visible=false;rd.setPixelRatio(2);
-const tirar=(k,c)=>{const[w,h]=tam2[k];rd.setSize(w,h,false);c.updateProjectionMatrix();rd.render(sc,c);out[k]=rd.domElement.toDataURL("image/png");};
-const orto=(k,larg,alt,pos,alvo,up)=>{const[w,h]=tam2[k],asp=w/h;let hw=larg/2*1.06,hh=alt/2*1.06;if(hw/hh<asp)hw=hh*asp;else hh=hw/asp;
+const tirar=(k,c)=>{const[w,h]=tam2[k];rd.setSize(w,h,false);c.updateProjectionMatrix();rd.render(sc,c);const e=ETQ&&ETQ[k];if(!e){out[k]=rd.domElement.toDataURL("image/png");return;}
+const t=document.createElement("canvas");t.width=rd.domElement.width;t.height=rd.domElement.height;const g=t.getContext("2d");g.drawImage(rd.domElement,0,0);try{etiquetar(t,c,e);}catch(er){console.error(er);}out[k]=t.toDataURL("image/png");};
+const orto=(k,larg,alt,pos,alvo,up,mx,my)=>{const[w,h]=tam2[k],asp=w/h;let hw=larg/2*mx,hh=alt/2*my;if(hw/hh<asp)hw=hh*asp;else hh=hw/asp;
 const c=new THREE.OrthographicCamera(-hw,hw,hh,-hh,0.1,1000);c.up.set(...up);c.position.set(...pos);c.lookAt(...alvo);tirar(k,c);};
 const xe=d.W/2+0.6,L=d.L+0.8,H=d.H+0.4;
 try{
-if(tam2.topo)orto("topo",L,2*xe,[0,d.H+80,d.L/2],[0,0,d.L/2],[1,0,0]);
-if(tam2.frente)orto("frente",2*xe,H,[0,H/2,-150],[0,H/2,d.L/2],[0,1,0]);
-if(tam2.lateral)orto("lateral",L,H,[-150,H/2,d.L/2],[0,H/2,d.L/2],[0,1,0]);
-if(tam2.perspectiva){const[w,h]=tam2.perspectiva,p=new THREE.PerspectiveCamera(38,w/h,0.1,400),[pp,tt]=VW(d)["3d"];p.position.set(...pp);p.lookAt(...tt);tirar("perspectiva",p);}
+if(tam2.topo)orto("topo",L,2*xe,[0,d.H+80,d.L/2],[0,0,d.L/2],[1,0,0],1.08,1.6);
+if(tam2.frente)orto("frente",2*xe,H,[0,H/2-0.35,-150],[0,H/2-0.35,d.L/2],[0,1,0],1.9,1.3);
+if(tam2.lateral)orto("lateral",L,H,[-150,H/2-0.2,d.L/2],[0,H/2-0.2,d.L/2],[0,1,0],1.06,1.75);
 }finally{MAT.alu.metalness=alM;rd.toneMappingExposure=ex;sc.background=bg;chao.visible=cv;if(lona)lona.visible=lv;rd.setPixelRatio(pr);tam();rd.render(sc,cam);}
 return{...out,dim:{W:d.W,L:d.L,H:d.H,Hc:d.Hc}};}
 return{fotos,montar:montar3D,limpar:limpar3D,vista,lona(on){lonaOn=on;if(lona)lona.visible=on;},destruir(){cancelAnimationFrame(raf);ro.disconnect();limpar3D();ctl.dispose();rd.dispose();rd.domElement.remove();}};

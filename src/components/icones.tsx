@@ -16,6 +16,7 @@ const caminhos: Record<string, string> = {
   alerta: "M12 3l10 18H2zM12 10v5M12 18h.01",
   seta_esq: "M15 18l-6-6 6-6",
   seta_dir: "M9 18l6-6-6-6",
+  baixar: "M12 3v12m0 0-5-5m5 5 5-5M4 17v3h16v-3",
   imprimir: "M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z",
   busca: "M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5",
   mais: "M12 5v14M5 12h14",

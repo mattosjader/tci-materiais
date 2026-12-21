@@ -31,6 +31,7 @@ export default function EditorProjeto({ projeto, podeEditar }: { projeto: Projet
   const chaveSujo = useRef(Symbol("projeto"));
   const cena = useRef<Cena3D | null>(null);
   const [folha, setFolha] = useState<{ fotos: Fotos | null } | null>(null);
+  const [gerandoPdf, setGerandoPdf] = useState(false);
 
   const avisar = useCallback((m: string) => { setAviso(m); window.clearTimeout(tempo.current); tempo.current = window.setTimeout(() => setAviso(""), 2200); }, []);
   const sujo = podeEditar && JSON.stringify([info, d]) !== salvoComo;
@@ -47,15 +48,55 @@ export default function EditorProjeto({ projeto, podeEditar }: { projeto: Projet
   const c = useMemo(() => (pronto ? calcular(S) : null), [pronto, S]);
   const mudar = (f: (d: DadosProjeto) => DadosProjeto) => setD(f);
 
-  /** Monta a folha (relação + desenho + caminhão), espera as imagens e abre a impressão (dá para "Salvar como PDF"). */
-  async function imprimir() {
+  const nomeArquivo = () => `Relação - ${info.nome.trim() || "galpão"}`;
+  const quadro = () => new Promise((r) => { let ok = false; const fim = () => { if (!ok) { ok = true; r(null); } }; requestAnimationFrame(() => requestAnimationFrame(fim)); setTimeout(fim, 150); });
+
+  /** Monta a folha (relação + desenho de montagem) e espera as imagens ficarem prontas. */
+  async function montarFolha() {
     let fotos: Fotos | null = null;
     try { fotos = cena.current?.fotos(TAMANHO_FOTOS as unknown as Record<string, [number, number]>) ?? null; } catch (e) { console.error(e); }
     setFolha({ fotos });
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await quadro();
     await Promise.all([...document.querySelectorAll<HTMLImageElement>(".folha-impressao img")].map((i) => i.decode().catch(() => undefined)));
+  }
+
+  /** Gera o arquivo PDF no próprio navegador: sai sempre colorido, sem depender da impressora. */
+  async function baixarPdf() {
+    if (gerandoPdf) return;
+    setGerandoPdf(true);
+    try {
+      await montarFolha();
+      document.body.classList.add("capturando");
+      await quadro();
+      const [{ toJpeg }, { jsPDF }] = await Promise.all([import("html-to-image"), import("jspdf")]);
+      const paginas = [...document.querySelectorAll<HTMLElement>(".folha-impressao section")];
+      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+      for (let i = 0; i < paginas.length; i++) {
+        const p = paginas[i], deitada = p.classList.contains("pagina-desenho");
+        if (i > 0) pdf.addPage("a4", deitada ? "landscape" : "portrait");
+        const img = await toJpeg(p, { pixelRatio: deitada ? 3 : 2.5, quality: 0.93, backgroundColor: "#ffffff" });
+        const pw = deitada ? 297 : 210, ph = deitada ? 210 : 297, r = p.offsetHeight / p.offsetWidth;
+        let w = pw, h = pw * r;
+        if (h > ph) { h = ph; w = ph / r; }
+        pdf.addImage(img, "JPEG", (pw - w) / 2, 0, w, h, undefined, "FAST");
+      }
+      pdf.setProperties({ title: nomeArquivo(), creator: "TCI Materiais" });
+      pdf.save(`${nomeArquivo().replace(/[\\/:*?"<>|]/g, "-")}.pdf`);
+      avisar("PDF baixado");
+    } catch (e) {
+      console.error(e);
+      setErro("Não deu para gerar o PDF. Tente de novo ou use o botão Imprimir.");
+    } finally {
+      document.body.classList.remove("capturando");
+      setGerandoPdf(false);
+    }
+  }
+
+  /** Abre a impressão do navegador com a mesma folha. */
+  async function imprimir() {
+    await montarFolha();
     const titulo = document.title;
-    document.title = `Relação - ${info.nome.trim() || "galpão"}`;
+    document.title = nomeArquivo();
     document.body.classList.add("imprimindo");
     const fim = () => { document.body.classList.remove("imprimindo"); document.title = titulo; window.removeEventListener("afterprint", fim); };
     window.addEventListener("afterprint", fim);
@@ -109,7 +150,7 @@ export default function EditorProjeto({ projeto, podeEditar }: { projeto: Projet
         <div className={`grid min-w-0 gap-4 ${podeEditar ? "" : "xl:col-span-2"}`}>
           <div className="nao-imprimir"><Galpao3D S={S} pronto={pronto} cenaRef={cena} /></div>
           {c ? (<>
-            <Relacao S={S} c={c} avisar={avisar} imprimir={imprimir} />
+            <Relacao S={S} c={c} avisar={avisar} imprimir={imprimir} baixarPdf={baixarPdf} gerandoPdf={gerandoPdf} />
             <div className="nao-imprimir"><Caminhoes S={S} c={c} escolher={podeEditar ? (k) => setD((x) => ({ ...x, S: { ...x.S, cam: k } })) : undefined} /></div>
           </>) : !podeEditar && <p className="cartao text-sm text-gray-600">Este projeto ainda está em montagem: a relação aparece quando quem monta der o OK nas amarrações.</p>}
         </div>
