@@ -42,3 +42,5 @@
     fotos do 3D e passam a ser desenho técnico em SVG (treliças com diagonais, cotas com traço e número, ex.: "7,50").
     As medidas vêm das mesmas contas do 3D (DesenhoTecnico.tsx: geometria). Cotas de eixo a eixo; o vão aparece como
     7,50 (ligação de 7 m + conexões). O 3D continua só na tela.
+18. **Uma vista por folha (1.4.0).** Para ficar legível no papel, o PDF passa a ter 4 páginas: relação + frente,
+    lateral e planta, cada uma em folha A4 deitada.

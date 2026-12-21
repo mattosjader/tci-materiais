@@ -156,7 +156,7 @@ body[data-apresentacao] main { padding: 1.5rem 2rem !important; }
   .folha-impressao * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .folha-impressao section + section { break-before: page; }
   .folha-impressao .pagina-desenho { page: desenho; }
-  .folha-impressao .desenhos { height: 162mm; }
+  .folha-impressao .desenhos { height: 166mm; }
 }
 
 /* Captura da folha para o PDF gerado no navegador (fora da tela, no tamanho da folha A4). */
@@ -164,4 +164,4 @@ body.capturando .folha-impressao { display: block; position: fixed; left: -30000
 body.capturando .folha-impressao section { background: #fff; box-sizing: border-box; }
 body.capturando .folha-impressao .pagina-relacao { width: 210mm; min-height: 297mm; padding: 10mm; }
 body.capturando .folha-impressao .pagina-desenho { width: 297mm; height: 210mm; padding: 8mm; overflow: hidden; }
-body.capturando .folha-impressao .desenhos { height: 165mm; }
+body.capturando .folha-impressao .desenhos { height: 168mm; }

@@ -9,6 +9,16 @@ export interface Versao {
 
 export const NOVIDADES: Versao[] = [
   {
+    versao: "1.4.0",
+    data: "2026-12-21",
+    titulo: "Desenho de montagem em folha inteira",
+    itens: [
+      "Cada vista (frente, lateral e planta) agora ocupa uma folha inteira, para ler com folga.",
+      "Nomes das peças também na lateral e na planta: ligação do beiral, ligação lateral, ligação da cumeeira, tesoura, coluna e sapata.",
+      "Na planta entram as medidas das peças de cada ligação (ex.: 5,0 e 2,0).",
+    ],
+  },
+  {
     versao: "1.3.0",
     data: "2026-12-21",
     titulo: "Desenho técnico de montagem",

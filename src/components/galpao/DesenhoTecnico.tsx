@@ -75,7 +75,7 @@ class Prancha {
     const r = (ang * Math.PI) / 180, nrm = [Math.sin(r), -Math.cos(r)];
     const mx = (a[0] + b[0]) / 2 + nrm[0] * f * 0.55, my = (a[1] + b[1]) / 2 + nrm[1] * f * 0.55;
     const ext = (p: P, q: P) => { const ex = q[0] - p[0], ey = q[1] - p[1], el = Math.hypot(ex, ey); if (el < 1) return null; const e = [ex / el, ey / el];
-      return <line x1={p[0] + e[0] * f * 0.25} y1={p[1] + e[1] * f * 0.25} x2={q[0] + e[0] * f * 0.35} y2={q[1] + e[1] * f * 0.35} stroke={COR.cota} strokeWidth={this.sw * 0.6} />; };
+      return <line x1={p[0] + e[0] * f * 0.25} y1={p[1] + e[1] * f * 0.25} x2={q[0] + e[0] * f * 0.35} y2={q[1] + e[1] * f * 0.35} stroke="#6b7280" strokeWidth={this.sw * 0.45} />; };
     const tick = (p: P) => { const t = f * 0.32, d = [(u[0] + -u[1]) * t, (u[1] + u[0]) * t];
       return <line x1={p[0] - d[0]} y1={p[1] - d[1]} x2={p[0] + d[0]} y2={p[1] + d[1]} stroke={COR.cota} strokeWidth={this.sw * 1.3} />; };
     this.add(
@@ -122,7 +122,7 @@ class Prancha {
 }
 
 /** Tamanho do texto proporcional ao desenho, para ficar legível no papel. */
-const escala = (ext: number) => { const fs = Math.min(120, Math.max(16, ext * 100 * 0.024)); return { fs, sw: fs * 0.07 }; };
+const escala = (ext: number) => { const fs = Math.min(120, Math.max(16, ext * 100 * 0.017)); return { fs, sw: fs * 0.07 }; };
 
 const Lh2 = (L: number) => L * 0.55;
 
@@ -182,17 +182,25 @@ export function VistaLateral({ S }: { S: Galpao }) {
   });
   // cotas: peças das ligações (embaixo do beiral), eixos dos vãos e comprimento total
   zT.slice(0, -1).forEach((z, i) => {
-    let a = 0.25; g.lig(i).forEach((c) => { p.hcota(z + a, z + a + c, yS - 0.15 - 2.2 * d, yS - 0.15, yS - 0.15); a += c; });
+    let a = 0.25; g.lig(i).forEach((c) => { p.hcota(z + a, z + a + c, yS - 0.15 - 2.6 * d, yS - 0.15, yS - 0.15); a += c; });
     p.hcota(z, zT[i + 1], -3.5 * d, 0, 0);
   });
   p.hcota(0, L, -7 * d, 0, 0, `${cotaTxt(L)} (comprimento total)`);
   p.vcota(0, Hc, -3.5 * d, -0.4, -0.4);
+  const zu = zT[zT.length - 2] ?? 0, xr = L + 2.2 * d;
+  if (zT.length > 1) {
+    p.nota([zu + 0.39 + 1.2, topo + 0.15], [xr, topo + 1.4 * d], "Ligação da cumeeira");
+    p.nota([zu + 0.25 + 1.2, yS - 0.15], [xr, yS - 0.6 * d], "Ligação do beiral");
+  }
+  p.nota([L, (yS + topo) / 2], [xr, (yS + topo) / 2 + 0.4 * d], "Tesoura (de lado)");
+  p.nota([L + 0.15, Hc * 0.45], [xr, Hc * 0.45], "Coluna Q30");
+  p.nota([L + 0.3, 0.05], [xr, 0.9 * d], "Sapata");
   p.vcota(0, topo, -7 * d, -0.4, -0.15, `${cotaTxt(topo)} (cumeeira)`);
   return p.svg("Vista lateral");
 }
 
 export function VistaPlanta({ S }: { S: Galpao }) {
-  const g = geometria(S), { Xs, zT, L } = g, { fs, sw } = escala((L + 2) * 1.35);
+  const g = geometria(S), { Xs, zT, L } = g, { fs, sw } = escala(L + 2);
   const p = new Prancha(fs, sw), d = fs / 100;
   // na planta: z (comprimento) na horizontal, x (largura) na vertical
   zT.forEach((z, i) => {
@@ -203,14 +211,25 @@ export function VistaPlanta({ S }: { S: Galpao }) {
       S.meia.forEach((m) => { p.trelica([z, x0 - sd * acc * CA], [z, x0 - sd * (acc + m) * CA]); acc += m; });
     });
     p.caixa([z, 0], 0.3, 0.6);
-    p.numero([z, Xs + 3.2 * d], "T" + (i + 1));
+    p.numero([z, Xs + 3.6 * d], "T" + (i + 1));
     if (i < zT.length - 1) {
       [-1, 1].forEach((sd) => { let a = 0.25; g.lig(i).forEach((c) => { p.trelica([z + a, sd * Xs], [z + a + c, sd * Xs]); a += c; }); });
       let b = 0.39; g.lig(i).forEach((c) => { p.trelica([z + b, 0], [z + b + c, 0]); b += c; });
     }
   });
-  zT.slice(0, -1).forEach((z, i) => p.hcota(z, zT[i + 1], -Xs - 3 * d, -Xs - 0.2, -Xs - 0.2));
+  zT.slice(0, -1).forEach((z, i) => {
+    p.hcota(z, zT[i + 1], -Xs - 3 * d, -Xs - 0.2, -Xs - 0.2);
+    let a = 0.25; g.lig(i).forEach((c) => { p.hcota(z + a, z + a + c, Xs + 1.5 * d, Xs + 0.15, Xs + 0.15); a += c; });
+  });
   p.hcota(0, L, -Xs - 6.3 * d, -Xs - 0.2, -Xs - 0.2, `${cotaTxt(L)} (comprimento total)`);
   p.vcota(-Xs, Xs, -3.5 * d, -0.2, -0.2, `${cotaTxt(2 * Xs)} (eixo)`);
+  const zu = zT[zT.length - 2] ?? 0, xr = L + 2.2 * d, xm = (Xs - 0.45) - g.Lh * 0.6 * CA;
+  if (zT.length > 1) {
+    p.nota([zu + 0.25 + 1.2, Xs], [xr, Xs + 1.2 * d], "Ligação lateral");
+    p.nota([zu + 0.39 + 1.2, 0], [xr, 0.9 * d], "Ligação da cumeeira");
+  }
+  p.nota([L, xm], [xr, xm], "Meia tesoura");
+  p.nota([L, 0], [xr, -0.9 * d], "Cumeeira BH");
+  p.nota([L + 0.18, -Xs], [xr, -Xs - 0.6 * d], "Coluna + sapata");
   return p.svg("Planta (vista de cima)");
 }

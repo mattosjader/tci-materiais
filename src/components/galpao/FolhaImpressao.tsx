@@ -1,6 +1,6 @@
 "use client";
-// Folha impressa / PDF do projeto: 1) relação, amarrações e observações; 2) desenho técnico de montagem
-// (planta, frente e lateral, com cotas). Só aparece na impressão (ver .folha-impressao no CSS).
+// Folha impressa / PDF do projeto: 1) relação, amarrações e observações; 2 a 4) desenho técnico de montagem
+// (frente, lateral e planta, uma por folha, com cotas). Só aparece na impressão (ver .folha-impressao no CSS).
 import { createPortal } from "react-dom";
 import Logo from "@/components/Logo";
 import {
@@ -86,22 +86,24 @@ export default function FolhaImpressao({ info, S, c }: { info: InfoProjeto; S: G
         </div>
       </section>
 
-      {/* ---------------- Página 2: desenho ---------------- */}
-      <section className="pagina-desenho">
-        <Cabecalho titulo="Desenho de montagem" info={info} S={S} />
-        <div className="desenhos grid grid-cols-[1.37fr_1fr] grid-rows-[1.1fr_1fr] gap-2">
-          <Vista titulo="Planta (vista de cima)" detalhe={`${cotaTxt(2 * g.Xs)} m (eixo) × ${cotaTxt(g.L)} m · ${c.nT} tesouras, ${c.cols} colunas`}><VistaPlanta S={S} /></Vista>
-          <Vista titulo="Frente" detalhe={`meia tesoura ${S.meia.map(fmt).join(" + ")} m · coluna ${S.colComp.map(fmt).join(" + ")} m`}><VistaFrente S={S} /></Vista>
-          <div className="col-span-2 grid min-h-0"><Vista titulo="Lateral" detalhe={`${g.vaos.length} vãos · ligações ${S.ligG.map(fmt).join(" + ")} m`}><VistaLateral S={S} /></Vista></div>
-        </div>
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[8.5pt] text-gray-700">
-          <span className="font-bold text-tci-azul">Como ler:</span>
-          <span>medidas em metros, de eixo a eixo</span>
-          <span><span className="mr-1 inline-grid h-4 w-4 place-items-center rounded-full border border-tci-azul bg-[#F5B800] align-middle text-[6pt] font-bold text-tci-azul">T1</span>tesoura 1 = a da frente</span>
-          <span><span className="mr-1 inline-block h-2.5 w-4 border border-tci-azul bg-[#dde5f3] align-middle" />conexões (sleeve, cumeeira)</span>
-          <span><span className="mr-1 inline-block h-2.5 w-4 bg-tci-azul align-middle" />sapata e pau de carga</span>
-        </p>
-      </section>
+      {/* ---------------- Páginas 2 a 4: desenho de montagem, uma vista por folha ---------------- */}
+      {[
+        ["Frente", `meia tesoura ${S.meia.map(fmt).join(" + ")} m · coluna ${S.colComp.map(fmt).join(" + ")} m · eixo das colunas ${cotaTxt(2 * g.Xs)} m`, <VistaFrente key="f" S={S} />],
+        ["Lateral", `${g.vaos.length} vãos · ligações ${S.ligG.map(fmt).join(" + ")} m · comprimento ${cotaTxt(g.L)} m`, <VistaLateral key="l" S={S} />],
+        ["Planta (vista de cima)", `${cotaTxt(2 * g.Xs)} m (eixo) × ${cotaTxt(g.L)} m · ${c.nT} tesouras, ${c.cols} colunas`, <VistaPlanta key="p" S={S} />],
+      ].map(([titulo, detalhe, vista], n) => (
+        <section key={n} className="pagina-desenho">
+          <Cabecalho titulo={`Desenho de montagem ${n + 1}/3 · ${titulo}`} info={info} S={S} />
+          <div className="desenhos grid"><Vista titulo={titulo as string} detalhe={detalhe as string}>{vista}</Vista></div>
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[8.5pt] text-gray-700">
+            <span className="font-bold text-tci-azul">Como ler:</span>
+            <span>medidas em metros, de eixo a eixo</span>
+            <span><span className="mr-1 inline-grid h-4 w-4 place-items-center rounded-full border border-tci-azul bg-[#F5B800] align-middle text-[6pt] font-bold text-tci-azul">T1</span>tesoura 1 = a da frente</span>
+            <span><span className="mr-1 inline-block h-2.5 w-4 border border-tci-azul bg-[#dde5f3] align-middle" />conexões (sleeve, cumeeira)</span>
+            <span><span className="mr-1 inline-block h-2.5 w-4 bg-tci-azul align-middle" />sapata e pau de carga</span>
+          </p>
+        </section>
+      ))}
 
     </div>,
     document.body,
