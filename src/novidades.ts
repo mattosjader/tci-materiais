@@ -9,6 +9,16 @@ export interface Versao {
 
 export const NOVIDADES: Versao[] = [
   {
+    versao: "1.5.0",
+    data: "2026-12-21",
+    titulo: "Peças desenhadas como são de verdade",
+    itens: [
+      "Treliça Q30 com os tubos (banzos de 50 mm), diagonais e chapas de conexão nas pontas; a emenda entre as peças aparece.",
+      "Sleeve com travamento em X na cabeça da coluna e o grau inclinado que recebe a meia tesoura.",
+      "Cumeeira BH no formato das duas águas, sapata com os fincos cravados e chão hachurado.",
+    ],
+  },
+  {
     versao: "1.4.0",
     data: "2026-12-21",
     titulo: "Desenho de montagem em folha inteira",

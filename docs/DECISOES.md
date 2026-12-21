@@ -44,3 +44,6 @@
     7,50 (ligação de 7 m + conexões). O 3D continua só na tela.
 18. **Uma vista por folha (1.4.0).** Para ficar legível no papel, o PDF passa a ter 4 páginas: relação + frente,
     lateral e planta, cada uma em folha A4 deitada.
+19. **Peças realistas no desenho (1.5.0).** Tubos e chapas em tamanho real (banzo 50 mm, diagonal 25 mm). Sleeve
+    0,42 × 0,50 m, grau a 15° até o início da meia tesoura, cumeeira BH 0,60 m, sapata 0,75 m com 2 fincos.
+    São medidas de desenho (iguais às do 3D), para orientar a montagem; não substituem o projeto do fabricante.

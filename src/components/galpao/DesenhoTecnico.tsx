@@ -34,27 +34,47 @@ class Prancha {
   add(n: ReactNode, ...ps: P[]) { this.itens.push(n); this.marca(...ps); }
   id() { return this.k++; }
 
-  /** Treliça Q30 de a até b (eixo), 0,30 m de face: banzos duplos e diagonais em zigue-zague. */
+  /** Treliça Q30 de a até b (eixo), face de 0,30 m: banzos de tubo 50 mm, diagonais de 25 mm em zigue-zague
+   * e chapa de conexão em cada ponta (as peças ficam separadas por uma emenda, como na montagem). */
   trelica(a: P, b: P, w = 0.3) {
     const A = this.v(a), B = this.v(b), dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy);
     if (L < 1) return;
-    const u = [dx / L, dy / L], n = [-u[1], u[0]], h = (w * 100) / 2, ch = Math.min(4.5, h * 0.3);
+    const u = [dx / L, dy / L], n = [-u[1], u[0]], h = (w * 100) / 2, tb = 5, g = 1.2, t0 = g, t1 = L - g;
     const q = (t: number, s: number): P => [A[0] + u[0] * t + n[0] * s, A[1] + u[1] * t + n[1] * s];
-    const pol = [q(0, h), q(L, h), q(L, -h), q(0, -h)];
-    const k = Math.max(1, Math.round(L / (w * 100)));
-    const zig: P[] = []; for (let i = 0; i <= k; i++) zig.push(q((L * i) / k, i % 2 ? h - ch : -(h - ch)));
     const s = (p: P[]) => p.map((x) => x.join(",")).join(" ");
+    const ln = Math.max(0.5, this.sw * 0.3);
+    const passo = Math.max(1, Math.round((t1 - t0 - 4) / (w * 100)));
+    const zig: P[] = []; for (let i = 0; i <= passo; i++) zig.push(q(t0 + 2 + ((t1 - t0 - 4) * i) / passo, i % 2 ? h - tb : -(h - tb)));
+    const chapa = (t: number, d: number) => s([q(t, h + 1), q(t + d, h + 1), q(t + d, -h - 1), q(t, -h - 1)]);
     this.add(
       <g key={this.id()}>
-        <polygon points={s(pol)} fill="#fff" stroke={COR.trelica} strokeWidth={this.sw} />
-        <polyline points={s([q(0, h - ch), q(L, h - ch)])} fill="none" stroke={COR.trelica} strokeWidth={this.sw * 0.6} />
-        <polyline points={s([q(0, -(h - ch)), q(L, -(h - ch))])} fill="none" stroke={COR.trelica} strokeWidth={this.sw * 0.6} />
-        <polyline points={s(zig)} fill="none" stroke={COR.diag} strokeWidth={this.sw * 0.55} />
-        <line x1={q(0, h)[0]} y1={q(0, h)[1]} x2={q(0, -h)[0]} y2={q(0, -h)[1]} stroke={COR.trelica} strokeWidth={this.sw * 1.4} />
-        <line x1={q(L, h)[0]} y1={q(L, h)[1]} x2={q(L, -h)[0]} y2={q(L, -h)[1]} stroke={COR.trelica} strokeWidth={this.sw * 1.4} />
+        <polyline points={s(zig)} fill="none" stroke="#8a94a2" strokeWidth={2.6} strokeLinejoin="round" />
+        <polygon points={s([q(t0, h), q(t1, h), q(t1, h - tb), q(t0, h - tb)])} fill="#cfd5dd" stroke="#374151" strokeWidth={ln} />
+        <polygon points={s([q(t0, -h), q(t1, -h), q(t1, -h + tb), q(t0, -h + tb)])} fill="#cfd5dd" stroke="#374151" strokeWidth={ln} />
+        <polygon points={chapa(t0, 2)} fill="#374151" />
+        <polygon points={chapa(t1 - 2, 2)} fill="#374151" />
       </g>,
-      ...pol,
+      q(0, h), q(L, h), q(L, -h), q(0, -h),
     );
+  }
+  /** Polígono (metros) com contorno azul TCI; com "x" desenha o travamento em X das caixas de treliça. */
+  poligono(ps: P[], fundo: string, x = false) {
+    const V = ps.map(this.v), s = V.map((p) => p.join(",")).join(" "), ln = Math.max(0.6, this.sw * 0.45);
+    this.add(<g key={this.id()}><polygon points={s} fill={fundo} stroke={COR.conexao} strokeWidth={ln} />
+      {x && V.length === 4 && <><line x1={V[0][0]} y1={V[0][1]} x2={V[2][0]} y2={V[2][1]} stroke={COR.conexao} strokeWidth={ln * 0.7} /><line x1={V[1][0]} y1={V[1][1]} x2={V[3][0]} y2={V[3][1]} stroke={COR.conexao} strokeWidth={ln * 0.7} /></>}</g>, ...V);
+  }
+  /** Caixa de conexão com travamento em X (sleeve, cumeeira vista de lado). */
+  caixaX(c: P, w: number, h: number) { const [x, y] = c; this.poligono([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]], COR.conexaoFundo, true); }
+  /** Sapata: chapa de 0,75 m no chão e dois fincos cravados. */
+  sapata(x: number) {
+    this.poligono([[x - 0.375, 0], [x + 0.375, 0], [x + 0.375, 0.05], [x - 0.375, 0.05]], COR.conexao);
+    [-0.28, 0.28].forEach((d) => this.poligono([[x + d - 0.02, 0], [x + d + 0.02, 0], [x + d + 0.02, -0.4], [x + d, -0.48], [x + d - 0.02, -0.4]], "#6b7280"));
+  }
+  /** Linha do chão com hachura, como em desenho técnico. */
+  chao(x1: number, x2: number) {
+    const A = this.v([x1, 0]), B = this.v([x2, 0]), p = this.fs * 0.9, ln = Math.max(0.6, this.sw * 0.5), riscos: ReactNode[] = [];
+    for (let x = A[0]; x <= B[0]; x += p) riscos.push(<line key={x} x1={x} y1={A[1]} x2={x - p * 0.6} y2={A[1] + p * 0.6} stroke="#9aa3ae" strokeWidth={ln * 0.7} />);
+    this.add(<g key={this.id()}><line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke="#4b5563" strokeWidth={ln * 1.4} />{riscos}</g>, A, [B[0], B[1] + p * 0.6]);
   }
   /** Peça de conexão (sapata, sleeve, cumeeira, pau de carga): retângulo azul claro. */
   caixa(c: P, w: number, h: number, escuro = false) {
@@ -129,17 +149,21 @@ const Lh2 = (L: number) => L * 0.55;
 export function VistaFrente({ S }: { S: Galpao }) {
   const g = geometria(S), { Xs, Hc, yS, yCum, topo } = g, { fs, sw } = escala(2 * Xs + 2);
   const p = new Prancha(fs, sw), d = fs / 100;
-  p.linha([-Xs - 0.8, 0], [Xs + 0.8, 0]);
+  p.chao(-Xs - 0.9, Xs + 0.9);
   [-1, 1].forEach((sd) => {
     const x = sd * Xs;
-    p.caixa([x, 0.025], 0.75, 0.05, true);
+    p.sapata(x);
     let y = 0.05; S.colComp.forEach((c) => { p.trelica([x, y], [x, y + c]); y += c; });
-    p.caixa([x, Hc - 0.3], 0.44, 0.5);
+    // sleeve na cabeça da coluna e grau (peça inclinada a 15° que recebe a meia tesoura)
+    p.caixaX([x, Hc - 0.3], 0.42, 0.5);
+    const xi = x - sd * 0.21, xg = sd * (Xs - 0.45), dg = Math.abs(xg - xi) * Math.tan(A15);
+    p.poligono([[xi, yS - dg - 0.15], [xg, yS - 0.15], [xg, yS + 0.15], [xi, yS - dg + 0.15]], COR.conexaoFundo);
     p.caixa([x, Hc + 0.04], 0.5, 0.08, true);
     let acc = 0; const x0 = sd * (Xs - 0.45);
     S.meia.forEach((m) => { p.trelica([x0 - sd * acc * CA, yS + acc * SA], [x0 - sd * (acc + m) * CA, yS + (acc + m) * SA]); acc += m; });
   });
-  p.caixa([0, yCum], 0.6, 0.3);
+  // cumeeira BH: recebe as duas meias tesouras no alto
+  p.poligono([[-0.3, yCum - 0.15], [0.3, yCum - 0.15], [0.3, yCum + 0.2], [0, yCum + 0.2 + 0.3 * Math.tan(A15)], [-0.3, yCum + 0.2]], COR.conexaoFundo);
   // cotas
   p.hcota(-Xs, Xs, -4 * d, 0, 0, `${cotaTxt(2 * Xs)} (eixo das colunas)`);
   let y = 0.05; S.colComp.forEach((c) => { p.vcota(y, y + c, -Xs - 3 * d, -Xs - 0.15, -Xs - 0.15); y += c; });
@@ -168,12 +192,13 @@ export function VistaFrente({ S }: { S: Galpao }) {
 export function VistaLateral({ S }: { S: Galpao }) {
   const g = geometria(S), { Hc, yS, yCum, topo, zT, L } = g, { fs, sw } = escala(L + 2);
   const p = new Prancha(fs, sw), d = fs / 100;
-  p.linha([-0.8, 0], [L + 0.8, 0]);
+  p.chao(-0.9, L + 0.9);
   zT.forEach((z, i) => {
-    p.caixa([z, 0.025], 0.75, 0.05, true);
+    p.sapata(z);
     let y = 0.05; S.colComp.forEach((c) => { p.trelica([z, y], [z, y + c]); y += c; });
     p.trelica([z, yS], [z, topo]);
-    p.caixa([z, yCum], 0.3, 0.3);
+    p.caixaX([z, Hc - 0.3], 0.42, 0.5);
+    p.caixaX([z, yCum], 0.3, 0.3);
     p.numero([z, topo + 3.2 * d], "T" + (i + 1));
     if (i < zT.length - 1) {
       let a = 0.25; g.lig(i).forEach((c) => { p.trelica([z + a, yS], [z + a + c, yS]); a += c; });
